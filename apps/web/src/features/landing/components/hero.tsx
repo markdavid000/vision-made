@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { routes } from "@/config/routes";
 import { landingCopy } from "../copy";
 
 export function Hero() {
@@ -16,9 +18,12 @@ export function Hero() {
           {landingCopy.line}
           <em className="ml-[0.25em] font-serif text-accent">{landingCopy.lineAccent}</em>
         </p>
-        <p className="col-span-12 mt-4 self-end font-mono text-xs tracking-widest text-muted uppercase md:col-span-6 md:mt-0 md:text-right">
-          {landingCopy.opening}
-        </p>
+        <Link
+          href={routes.shop}
+          className="col-span-12 mt-4 self-end font-mono text-xs tracking-widest text-accent uppercase underline-offset-4 hover:text-accent-hot hover:underline md:col-span-6 md:mt-0 md:text-right"
+        >
+          {landingCopy.shopLink}
+        </Link>
       </div>
     </section>
   );

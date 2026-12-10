@@ -131,7 +131,7 @@ The planned features:
 | Feature    | Store area                                                                 |
 | ---------- | -------------------------------------------------------------------------- |
 | `landing`  | The front page: loader, kinetic hero, text mask, lookbook, collections     |
-| `catalog`  | `/shop`, category pages and `/shop/[slug]` product pages with sizes        |
+| `catalog`  | `/shop`, `/shop/[category]` and `/shop/[category]/[slug]` with sizes       |
 | `cart`     | The bag: add, change size or quantity, remove, keep across visits          |
 | `checkout` | Order summary, server repricing, Flutterwave payment, payment confirmation |
 | `account`  | Sign up, sign in, password reset, profile and delivery details             |
@@ -173,7 +173,7 @@ The catalogue and product pages are rendered on the server and revalidated when 
 
 Cache Components are off because they deadlock on Cloudflare Workers with Next.js 16.3 and later. Do not turn on `cacheComponents` or `partialPrefetching`, and do not use `"use cache"` or `cacheLife`, until OpenNext supports them; turning them on is an ADR, and `pnpm --filter @vision-made/web smoke:worker` must pass.
 
-The Next.js image optimiser needs a paid Cloudflare feature, so product photos are resized by Supabase Storage through a custom `next/image` loader, and placeholders in `public/` are sized before they are added.
+The Next.js image optimiser needs a paid Cloudflare feature, so `images.unoptimized` is on and every photo is sized before it is added: placeholders in `public/placeholders/` are at most 1200 pixels on the long edge. How the owner's uploaded photos are resized is decided with the studio.
 
 ## Deployment
 
