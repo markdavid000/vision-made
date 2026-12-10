@@ -3,11 +3,11 @@ import { landingCopy } from "../copy";
 export function Hero() {
   const [first, second] = landingCopy.wordmark;
   return (
-    <section className="grid min-h-dvh grid-cols-12 grid-rows-[auto_1fr_auto] gap-x-4 px-4 py-6 md:px-8">
-      <p className="col-span-6 font-mono text-xs tracking-widest text-muted uppercase">
+    <section className="grid min-h-dvh grid-cols-12 grid-rows-[auto_auto_1fr_auto] gap-x-4 px-4 py-6 md:grid-rows-[auto_1fr_auto] md:px-8">
+      <p className="col-span-12 font-mono text-xs tracking-widest text-muted uppercase md:col-span-6">
         {landingCopy.season}
       </p>
-      <ul className="col-span-6 flex flex-wrap justify-end gap-x-4 font-mono text-xs tracking-widest text-muted uppercase">
+      <ul className="col-span-12 mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs tracking-widest text-muted uppercase md:col-span-6 md:mt-0 md:justify-end">
         {landingCopy.categories.map((category) => (
           <li key={category}>{category}</li>
         ))}
