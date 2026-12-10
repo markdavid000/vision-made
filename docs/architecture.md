@@ -173,7 +173,7 @@ The catalogue and product pages are rendered on the server and revalidated when 
 
 Cache Components are off because they deadlock on Cloudflare Workers with Next.js 16.3 and later. Do not turn on `cacheComponents` or `partialPrefetching`, and do not use `"use cache"` or `cacheLife`, until OpenNext supports them; turning them on is an ADR, and `pnpm --filter @vision-made/web smoke:worker` must pass.
 
-The Next.js image optimiser needs a paid Cloudflare feature, so `images.unoptimized` is on and every photo is sized before it is added: placeholders in `public/placeholders/` are at most 1200 pixels on the long edge. How the owner's uploaded photos are resized is decided with the studio.
+The Next.js image optimiser needs a paid Cloudflare feature, so `images.unoptimized` is on and every photo is sized before it is added: product photos in `public/products/` are 900 by 1200 pixels and landing page photos in `public/editorial/` are at most 1200 pixels on the long edge. How the owner's uploaded photos are resized is decided with the studio.
 
 ## Deployment
 

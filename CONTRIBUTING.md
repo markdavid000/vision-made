@@ -214,7 +214,7 @@ Vision Made sells to everyone. Every word a customer reads lives in a feature's 
 ## Photography
 
 - Product and campaign photos follow the look ADR: studio shots for tracksuits, casual wear and suits; outdoor action shots for sportswear; square corners.
-- Placeholders live in `apps/web/public/placeholders/` and are listed in `apps/web/public/CREDITS.md` with how they were made.
+- Placeholder photos live in `apps/web/public/products/` (shop: garments on a plain background or worn in a studio, cropped to 3:4) and `apps/web/public/editorial/` (landing page only), and are listed in `apps/web/public/CREDITS.md` with where they came from.
 - No photo may show another brand's logo, name or mark.
 - When the owner's real photos arrive, each placeholder is replaced one for one and removed in the same change.
 

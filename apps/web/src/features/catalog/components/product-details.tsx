@@ -22,14 +22,14 @@ export function ProductDetails({ product }: ProductDetailsProps) {
     <article className="grid grid-cols-12 gap-x-4 px-4 pt-6 pb-28 md:px-8">
       <div className="col-span-12 space-y-4 md:col-span-7">
         {product.images.map((image, index) => (
-          <div key={image.src} className="relative aspect-3/4 overflow-hidden bg-border">
+          <div key={image.src} className="relative aspect-3/4 overflow-hidden bg-tone">
             <Image
               src={image.src}
               alt={image.alt}
               fill
               priority={index === 0}
               sizes="(min-width: 48rem) 58vw, 100vw"
-              className="object-cover"
+              className="object-cover mix-blend-multiply"
             />
           </div>
         ))}

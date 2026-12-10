@@ -3,7 +3,7 @@ set -euo pipefail
 
 PORT="${SMOKE_PORT:-3099}"
 BASE="http://localhost:$PORT"
-OPEN_ROUTES=("/" "/robots.txt" "/sitemap.xml" "/shop" "/shop/tracksuits" "/shop/tracksuits/black-tracksuit-top" "/placeholders/suit-oxblood-studio.jpg")
+OPEN_ROUTES=("/" "/robots.txt" "/sitemap.xml" "/shop" "/shop/tracksuits" "/shop/tracksuits/black-tracksuit-top" "/products/black-tracksuit.jpg")
 MISSING_ROUTES=("/shop/shoes" "/shop/tracksuits/no-such-piece" "/shop/caps/black-tracksuit-top")
 LOG="$(mktemp)"
 

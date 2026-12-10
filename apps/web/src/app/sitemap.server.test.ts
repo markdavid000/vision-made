@@ -23,7 +23,7 @@ describe("sitemap", () => {
         "/shop/caps",
         "/shop/beanies",
         "/shop/tracksuits/black-tracksuit-top",
-        "/shop/caps/washed-cap",
+        "/shop/caps/white-cap",
       ])
     );
   });

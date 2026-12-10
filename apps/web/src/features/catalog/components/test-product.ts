@@ -13,9 +13,7 @@ export function testProduct(overrides: Partial<Product> = {}): Product {
       { size: "M", inStock: true },
       { size: "XL", inStock: false },
     ],
-    images: [
-      { src: "/placeholders/tracksuit-black-studio.jpg", alt: "Model in a black tracksuit" },
-    ],
+    images: [{ src: "/products/black-tracksuit.jpg", alt: "Model in a black tracksuit" }],
     ...overrides,
   };
 }

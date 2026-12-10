@@ -12,16 +12,19 @@ The store now has a shop, a page for each category and a page for every piece. E
 ## Changes
 
 - `lib/money.ts`: prices are whole kobo (`Kobo`), built with `kobo` or `naira`, and shown in naira by `formatPrice`.
-- `catalog` feature: 25 placeholder pieces across tracksuits (tops and trousers priced separately), suits, casual, sportswear, caps and beanies, with sold out sizes and one sold out piece to show those states.
+- `catalog` feature: 33 placeholder pieces across tracksuits (tops and trousers priced separately), suits, casual, sportswear, caps and beanies, with sold out sizes and one sold out piece to show those states.
 - `/shop`, `/shop/[category]` and `/shop/[category]/[slug]` are built ahead of time; anything else is a not found page.
 - The front page has a numbered index of the categories, and the hero links to the shop.
 - The sitemap lists the shop, every category and every piece.
-- Placeholder photos are resized to 1200 pixels on the long edge (7.6 MB down to 1.8 MB) and served as they are, since Cloudflare's free plan cannot resize images.
+- Product photos are studio shots of the garment itself: on a plain background, or worn by a model in a studio. They come free from Pexels and Unsplash, were checked for other brands' logos and text, and are cropped to the 3:4 card shape at 900 by 1200 pixels (2.2 MB for all 33), since Cloudflare's free plan cannot resize images.
+- Product cards sit on a warm studio tone (`--tone`), and photos blend into it, so a garment shot on white reads as a cut out on the card.
+- The editorial studio photos moved from `public/placeholders/` to `public/editorial/`. They are kept for the landing page's scroll sections and are no longer used in the shop.
 - Both smoke tests now open the shop, a category, a piece and a photo, and require a not found answer for an unknown category, an unknown piece and a piece under the wrong category.
 - `CONTRIBUTING.md` records the GitHub rulesets and automatic branch deletion.
 
 ## Removed
 
+- `public/placeholders/`, replaced by `public/products/` for the shop and `public/editorial/` for the landing page.
 - "The shop opens soon." on the front page, replaced by a link to the shop.
 
 ## Verification

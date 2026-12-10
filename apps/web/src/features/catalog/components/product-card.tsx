@@ -17,14 +17,14 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   return (
     <article>
       <Link href={routes.product(categoryOf(product), product.slug)} className="group block">
-        <div className="relative aspect-3/4 overflow-hidden bg-border">
+        <div className="relative aspect-3/4 overflow-hidden bg-tone">
           <Image
             src={cover.src}
             alt={cover.alt}
             fill
             priority={priority}
             sizes="(min-width: 64rem) 25vw, (min-width: 48rem) 33vw, 50vw"
-            className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
+            className="object-cover mix-blend-multiply transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
           />
           {soldOut ? (
             <span className="absolute top-2 left-2 bg-background px-2 py-1 font-mono text-[0.625rem] tracking-widest uppercase">

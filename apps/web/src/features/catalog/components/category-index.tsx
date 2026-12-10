@@ -35,13 +35,13 @@ export function CategoryIndex({ categories }: CategoryIndexProps) {
                 <span className="hidden font-mono text-xs tracking-widest text-muted uppercase md:inline">
                   {catalogCopy.pieces(category.count)}
                 </span>
-                <span className="relative aspect-3/4 w-14 overflow-hidden bg-border md:w-24">
+                <span className="relative aspect-3/4 w-14 overflow-hidden bg-tone md:w-24">
                   <Image
                     src={category.cover.src}
                     alt=""
                     fill
                     sizes="6rem"
-                    className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-110"
+                    className="object-cover mix-blend-multiply transition-transform duration-700 ease-out motion-safe:group-hover:scale-110"
                   />
                 </span>
               </span>
