@@ -12,4 +12,12 @@ describe("Hero", () => {
     render(<Hero />);
     expect(screen.getByText("Collection 01")).toBeInTheDocument();
   });
+
+  it("leads to the shop", () => {
+    render(<Hero />);
+    expect(screen.getByRole("link", { name: "Shop the collection" })).toHaveAttribute(
+      "href",
+      "/shop"
+    );
+  });
 });

@@ -3,5 +3,5 @@ export const landingCopy = {
   season: "Collection 01",
   line: "Clothes for people who",
   lineAccent: "see it first.",
-  opening: "The shop opens soon.",
+  shopLink: "Shop the collection",
 } as const;
