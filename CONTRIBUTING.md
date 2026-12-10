@@ -116,7 +116,8 @@ feature branch ──squash──► dev ──merge──► staging ──merg
 | `staging` | Testing. Developed features are promoted here and tested. | `dev` only                 | the repository owner | Cloudflare `vision-made-staging` |
 | `main`    | Production. Tested features are promoted here.            | `staging` only             | the repository owner | Cloudflare `vision-made`         |
 
-- No direct pushes to any of the three. Every change arrives by pull request.
+- No direct pushes to any of the three. Every change arrives by pull request. Two GitHub rulesets enforce this, with no bypass for anyone, the owner included: **"dev: squash-merged features"** and **"staging and main: promotions by merge commit"**. Both block force pushes and deletion.
+- A merged feature branch is deleted automatically. Only `dev`, `staging` and `main` live on.
 - The `quality` check must pass before any merge.
 - The `branch flow` check rejects a pull request into `staging` that is not from `dev`, and one into `main` that is not from `staging`.
 - Feature pull requests into `dev` are squash-merged. Promotions use a merge commit.
