@@ -26,7 +26,7 @@ export default async function CategoryPage({ params }: PageProps<"/shop/[categor
   if (!isCategorySlug(category)) notFound();
   const products = await getCategoryProducts(category);
   return (
-    <main id="main" className="flex-1">
+    <main id="main" className="relative z-10 flex-1 bg-background">
       <ShopListing title={sharedCopy.categories[category]} products={products} active={category} />
     </main>
   );

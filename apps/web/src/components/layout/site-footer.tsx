@@ -12,7 +12,7 @@ const LINK = "transition-colors hover:text-accent-hot focus-visible:text-accent-
 
 export function SiteFooter() {
   return (
-    <footer className="section-ink bg-background text-foreground">
+    <footer className="section-ink reveal-footer bg-background text-foreground">
       <div className="grid grid-cols-12 gap-x-4 gap-y-10 px-4 pt-16 pb-24 md:px-8 md:pb-10">
         <p className="col-span-12 text-3xl leading-tight md:col-span-6 md:text-5xl">
           {sharedCopy.footer.promise}

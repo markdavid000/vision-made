@@ -12,14 +12,17 @@ describe("SiteHeader", () => {
   it("links every category to its shop page", () => {
     render(<SiteHeader />);
     const nav = screen.getByRole("navigation", { name: sharedCopy.categoriesLabel });
-    const links = within(nav).getAllByRole("link");
-    expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
+    const expected = [
       ["Tracksuits", "/shop/tracksuits"],
       ["Suits", "/shop/suits"],
       ["Casual", "/shop/casual"],
       ["Sportswear", "/shop/sportswear"],
       ["Caps", "/shop/caps"],
       ["Beanies", "/shop/beanies"],
-    ]);
+    ];
+    expect(within(nav).getAllByRole("link")).toHaveLength(expected.length);
+    for (const [name, href] of expected) {
+      expect(within(nav).getByRole("link", { name })).toHaveAttribute("href", href);
+    }
   });
 });

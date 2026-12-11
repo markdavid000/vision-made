@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { sharedCopy } from "@/components/shared/copy";
+import { RollText } from "@/components/shared/roll-text";
 import { categorySlugs, routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 
@@ -20,9 +21,9 @@ export function SiteHeader() {
               <li key={slug}>
                 <Link
                   href={routes.category(slug)}
-                  className="transition-colors hover:text-accent focus-visible:text-accent"
+                  className="group transition-colors hover:text-accent focus-visible:text-accent"
                 >
-                  {sharedCopy.categories[slug]}
+                  <RollText>{sharedCopy.categories[slug]}</RollText>
                 </Link>
               </li>
             ))}

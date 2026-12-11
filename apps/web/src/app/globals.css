@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @theme inline {
   --color-background: var(--background);
@@ -52,5 +53,135 @@
 
   ::selection {
     @apply bg-accent text-background;
+  }
+}
+
+@property --intro-count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+:root {
+  --intro-delay: 1.15s;
+}
+
+:root[data-intro="seen"] {
+  --intro-delay: 0s;
+}
+
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  animation: intro-done 0s linear 1.9s forwards;
+}
+
+.intro-band {
+  position: absolute;
+  inset: 0;
+  animation: intro-sweep 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.intro-band--accent {
+  background: var(--accent);
+  animation-delay: 1.2s;
+}
+
+.intro-band--ink {
+  background: var(--foreground);
+  animation-delay: 1.05s;
+}
+
+.intro-band--paper {
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  background: var(--background);
+  color: var(--foreground);
+  animation-delay: 0.9s;
+}
+
+.intro-count {
+  counter-reset: intro var(--intro-count);
+  animation: intro-count 0.85s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+.intro-count::after {
+  content: counter(intro);
+}
+
+:root[data-intro="seen"] .intro-loader {
+  display: none;
+}
+
+.campaign-letters {
+  font-family: var(--font-sans);
+  font-size: 300px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.kinetic-line {
+  clip-path: inset(-25% -5% 0 -5%);
+}
+
+.kinetic-letter {
+  display: inline-block;
+  animation: letter-rise 1s cubic-bezier(0.2, 0.7, 0, 1) both;
+  animation-delay: calc(var(--intro-delay) + var(--letter, 0) * 45ms);
+}
+
+@keyframes intro-count {
+  to {
+    --intro-count: 100;
+  }
+}
+
+@keyframes intro-sweep {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes intro-done {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes letter-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes letter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --intro-delay: 0s;
+  }
+
+  .intro-loader {
+    display: none;
+  }
+
+  .kinetic-letter {
+    animation: letter-fade 0.6s ease-out both;
+  }
+}
+
+@media (width >= 48rem) and (height >= 46rem) {
+  .reveal-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
   }
 }
