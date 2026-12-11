@@ -29,7 +29,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[category
   const product = isCategorySlug(category) ? await getProduct(category, slug) : undefined;
   if (!product) notFound();
   return (
-    <main id="main" className="flex-1">
+    <main id="main" className="relative z-10 flex-1 bg-background">
       <ProductDetails product={product} />
     </main>
   );
