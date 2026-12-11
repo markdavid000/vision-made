@@ -1,73 +1,119 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { CampaignMask } from "./campaign-mask";
-import { CollectionStories } from "./collection-stories";
+import type { LandingPiece } from "../types";
+import { ClosingIndex } from "./closing-index";
+import { DropRing } from "./drop-ring";
+import { EditStack } from "./edit-stack";
 import { IntroLoader } from "./intro-loader";
-import { Lookbook } from "./lookbook";
-import { SplitScreen } from "./split-screen";
+import { Manifesto } from "./manifesto";
+import { NewArrivals } from "./new-arrivals";
+import { SuitFeature } from "./suit-feature";
+
+const PIECES: LandingPiece[] = [
+  {
+    href: "/shop/caps/white-cap",
+    name: "White cap",
+    price: "₦15,000",
+    image: { src: "/products/white-cap.jpg", alt: "White cap" },
+  },
+  {
+    href: "/shop/suits/black-suit",
+    name: "Black suit",
+    price: "₦150,000",
+    image: { src: "/products/black-suit.jpg", alt: "Black suit" },
+  },
+];
 
 describe("IntroLoader", () => {
-  it("is hidden from screen readers and lets clicks through", () => {
+  it("is hidden from screen readers", () => {
     const { container } = render(<IntroLoader />);
-    const loader = container.querySelector(".intro-loader");
-    expect(loader).toHaveAttribute("aria-hidden", "true");
+    expect(container.querySelector(".intro-loader")).toHaveAttribute("aria-hidden", "true");
   });
 });
 
-describe("CampaignMask", () => {
-  it("names the section and describes the photo inside the letters", () => {
-    render(<CampaignMask />);
-    expect(screen.getByRole("heading", { name: "The first campaign" })).toBeInTheDocument();
-    expect(
-      screen.getByRole("img", { name: "Model in an oxblood suit standing in a dark studio" })
-    ).toBeInTheDocument();
+describe("Manifesto", () => {
+  it("reads as one sentence with decorative photos inside it", () => {
+    const { container } = render(<Manifesto />);
+    const sentence = container.querySelector("[data-motion-words]");
+    expect(sentence).toHaveTextContent(/^We cut\s*clothes for people who walk into a room/);
+    for (const image of within(sentence as HTMLElement).getAllByRole("presentation")) {
+      expect(image).toHaveAttribute("alt", "");
+    }
   });
 });
 
-describe("CollectionStories", () => {
-  it("tells three stories, each leading to its category", () => {
-    render(<CollectionStories />);
-    const stories = screen.getAllByRole("article");
-    expect(stories).toHaveLength(3);
-    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      "/shop/suits",
-      "/shop/tracksuits",
-      "/shop/casual",
+describe("SuitFeature", () => {
+  it("names the section, describes the photo and leads to suits", () => {
+    render(<SuitFeature />);
+    expect(screen.getByRole("heading", { name: "Cut sharp" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /black suit/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Shop suits" })).toHaveAttribute("href", "/shop/suits");
+  });
+});
+
+describe("EditStack", () => {
+  it("lists every piece with its price and works as a plain row until it is fanned", () => {
+    const { container } = render(<EditStack pieces={PIECES} />);
+    const links = within(screen.getByRole("list")).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "/shop/caps/white-cap",
+      "/shop/suits/black-suit",
     ]);
-    expect(within(stories[0]).getByRole("heading", { name: "Tailored" })).toBeInTheDocument();
+    expect(links[1]).toHaveTextContent("₦150,000");
+    expect(container.querySelector("section")).not.toHaveAttribute("data-fanned");
   });
+});
 
-  it("describes every photo", () => {
-    render(<CollectionStories />);
+describe("DropRing", () => {
+  it("links every panel of the ring to a category and describes each photo", () => {
+    render(<DropRing />);
+    const panels = within(screen.getByRole("list")).getAllByRole("link");
+    expect(panels).toHaveLength(10);
+    expect(screen.getByRole("heading", { name: "Shop the collection" })).toBeInTheDocument();
+    expect(new Set(panels.map((link) => link.getAttribute("href")))).toEqual(
+      new Set([
+        "/shop/tracksuits",
+        "/shop/suits",
+        "/shop/casual",
+        "/shop/sportswear",
+        "/shop/caps",
+        "/shop/beanies",
+      ])
+    );
     for (const image of screen.getAllByRole("img")) {
       expect(image.getAttribute("alt")).not.toBe("");
     }
   });
 });
 
-describe("Lookbook", () => {
-  it("lists five looks, numbered out of five", () => {
-    render(<Lookbook />);
-    const looks = within(screen.getByRole("list")).getAllByRole("listitem");
-    expect(looks).toHaveLength(5);
-    expect(looks[0]).toHaveTextContent("01 / 05");
-    expect(looks[4]).toHaveTextContent("05 / 05");
-  });
-
-  it("works as a plain list until the motion layer pins it", () => {
-    render(<Lookbook />);
-    const list = screen.getByRole("list");
-    expect(list).toHaveAttribute("data-motion-sequence");
-    expect(list).not.toHaveAttribute("data-pinned");
+describe("NewArrivals", () => {
+  it("shows each piece with its name, price and a way in", () => {
+    render(<NewArrivals pieces={PIECES} />);
+    const items = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(items).toHaveLength(2);
+    expect(items[0]).toHaveTextContent("White cap");
+    expect(items[0]).toHaveTextContent("₦15,000");
+    expect(screen.getByRole("link", { name: "View all" })).toHaveAttribute("href", "/shop");
   });
 });
 
-describe("SplitScreen", () => {
-  it("offers casual and sportswear side by side", () => {
-    render(<SplitScreen />);
-    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
-      "/shop/casual",
-      "/shop/sportswear",
+describe("ClosingIndex", () => {
+  it("numbers each category, counts its pieces and links to it", () => {
+    render(
+      <ClosingIndex
+        categories={[
+          { slug: "tracksuits", count: 9 },
+          { slug: "caps", count: 1 },
+        ]}
+      />
+    );
+    const links = within(screen.getByRole("list")).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "/shop/tracksuits",
+      "/shop/caps",
     ]);
+    expect(links[0]).toHaveTextContent("9 pieces");
+    expect(links[1]).toHaveTextContent("1 piece");
+    expect(screen.getByRole("heading", { name: "Made to be seen" })).toBeInTheDocument();
   });
 });

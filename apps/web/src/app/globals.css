@@ -9,6 +9,7 @@
   --color-tone: var(--tone);
   --color-accent: var(--accent);
   --color-accent-hot: var(--accent-hot);
+  --color-paper: var(--paper);
   --font-sans: var(--font-inter-tight);
   --font-serif: var(--font-instrument-serif);
   --font-mono: var(--font-plex-mono);
@@ -33,6 +34,7 @@
   --tone: #ebe5de;
   --accent: #6e0f1a;
   --accent-hot: #8a1424;
+  --paper: #f7f3ee;
 }
 
 .section-ink {
@@ -63,11 +65,21 @@
 }
 
 :root {
-  --intro-delay: 1.15s;
+  --intro-delay: 1.5s;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 :root[data-intro="seen"] {
-  --intro-delay: 0s;
+  --intro-delay: 0.1s;
+}
+
+.bracketed::before {
+  content: "[\00a0";
+}
+
+.bracketed::after {
+  content: "\00a0]";
 }
 
 .intro-loader {
@@ -75,63 +87,107 @@
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  animation: intro-done 0s linear 1.9s forwards;
-}
-
-.intro-band {
-  position: absolute;
-  inset: 0;
-  animation: intro-sweep 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
-}
-
-.intro-band--accent {
-  background: var(--accent);
-  animation-delay: 1.2s;
-}
-
-.intro-band--ink {
   background: var(--foreground);
-  animation-delay: 1.05s;
+  color: var(--background);
+  clip-path: inset(0 0 0 0);
+  animation: intro-lift 0.9s var(--ease-in-out-quart) 1.15s forwards;
 }
 
-.intro-band--paper {
-  display: flex;
-  align-items: flex-end;
-  padding: 1rem;
-  background: var(--background);
-  color: var(--foreground);
-  animation-delay: 0.9s;
+.intro-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
 }
 
 .intro-count {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
   counter-reset: intro var(--intro-count);
-  animation: intro-count 0.85s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+  animation: intro-count 1s cubic-bezier(0.6, 0, 0.2, 1) forwards;
 }
 
 .intro-count::after {
-  content: counter(intro);
+  content: counter(intro) "%";
+}
+
+.intro-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  animation: intro-bar 1s cubic-bezier(0.6, 0, 0.2, 1) forwards;
 }
 
 :root[data-intro="seen"] .intro-loader {
   display: none;
 }
 
-.campaign-letters {
-  font-family: var(--font-sans);
-  font-size: 300px;
-  font-weight: 600;
+.hero-wordmark {
+  font-size: 26vw;
+  font-weight: 800;
+  line-height: 0.8;
   letter-spacing: -0.04em;
   text-transform: uppercase;
 }
 
-.kinetic-line {
-  clip-path: inset(-25% -5% 0 -5%);
+@media (width >= 48rem) {
+  .hero-wordmark {
+    font-size: 23vw;
+  }
 }
 
-.kinetic-letter {
+.hero-line {
+  clip-path: inset(-12% -4% -2% -4%);
+}
+
+.hero-letter {
   display: inline-block;
-  animation: letter-rise 1s cubic-bezier(0.2, 0.7, 0, 1) both;
-  animation-delay: calc(var(--intro-delay) + var(--letter, 0) * 45ms);
+  animation: letter-rise 1.2s var(--ease-out-expo) both;
+  animation-delay: calc(var(--intro-delay) + var(--letter, 0) * 55ms);
+}
+
+.hero-figure {
+  animation: figure-rise 1.6s var(--ease-out-expo) both;
+  animation-delay: calc(var(--intro-delay) + 0.2s);
+}
+
+.fan-stage {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+.ring-stage {
+  perspective: 1800px;
+}
+
+.ring-wheel {
+  --panel-w: clamp(7rem, 12vw, 13rem);
+  width: var(--panel-w);
+  height: calc(var(--panel-w) * 1.4);
+  transform-style: preserve-3d;
+  transform: rotateX(-8deg);
+}
+
+.ring-panel {
+  backface-visibility: hidden;
+  transform: rotateY(var(--angle)) translateZ(calc(var(--panel-w) * var(--ring-factor) + 1.25rem));
+}
+
+@media (width >= 48rem) {
+  .stair {
+    margin-bottom: calc(var(--step, 0) * 3.5rem);
+  }
+}
+
+@media (width < 48rem) {
+  .stair:nth-child(even) {
+    margin-bottom: 3rem;
+  }
 }
 
 @keyframes intro-count {
@@ -140,25 +196,33 @@
   }
 }
 
-@keyframes intro-sweep {
+@keyframes intro-bar {
   to {
-    transform: translateY(-100%);
+    transform: scaleX(1);
   }
 }
 
-@keyframes intro-done {
+@keyframes intro-lift {
   to {
+    clip-path: inset(0 0 100% 0);
     visibility: hidden;
   }
 }
 
 @keyframes letter-rise {
   from {
-    transform: translateY(105%);
+    transform: translateY(108%);
   }
 }
 
-@keyframes letter-fade {
+@keyframes figure-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10%) scale(0.96);
+  }
+}
+
+@keyframes fade-in {
   from {
     opacity: 0;
   }
@@ -173,8 +237,9 @@
     display: none;
   }
 
-  .kinetic-letter {
-    animation: letter-fade 0.6s ease-out both;
+  .hero-letter,
+  .hero-figure {
+    animation: fade-in 0.6s ease-out both;
   }
 }
 

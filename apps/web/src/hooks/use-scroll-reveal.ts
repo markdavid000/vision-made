@@ -1,4 +1,4 @@
-import { type MotionEffect, motionPlan, motionSelector } from "@/lib/motion";
+import { floatSpeed, type MotionEffect, motionPlan, motionSelector } from "@/lib/motion";
 import { ENTER, gsap, SplitText, useGSAP } from "./gsap";
 import { useReducedMotion } from "./use-reduced-motion";
 
@@ -17,20 +17,34 @@ function onEnter(target: Element, effect: MotionEffect, reduced: boolean, durati
   });
 }
 
-function withScroll(
-  target: Element,
-  trigger: Element,
-  effect: MotionEffect,
-  reduced: boolean,
-  start = "top bottom"
-) {
-  const plan = motionPlan(effect, reduced);
+function parallax(target: HTMLElement, reduced: boolean) {
+  const plan = motionPlan("parallax", reduced);
   if (!plan) return;
   gsap.fromTo(target, plan.from, {
     ...plan.to,
     ease: "none",
-    scrollTrigger: { trigger, start, end: "bottom top", scrub: true },
+    scrollTrigger: {
+      trigger: target.parentElement ?? target,
+      start: "top bottom",
+      end: "bottom top",
+      scrub: true,
+    },
   });
+}
+
+function float(target: HTMLElement, reduced: boolean) {
+  const plan = motionPlan("float", reduced);
+  if (!plan) return;
+  const speed = floatSpeed(target);
+  gsap.fromTo(
+    target,
+    { yPercent: speed },
+    {
+      yPercent: -speed,
+      ease: "none",
+      scrollTrigger: { trigger: target, start: "top bottom", end: "bottom top", scrub: true },
+    }
+  );
 }
 
 function revealLines(target: HTMLElement, reduced: boolean) {
@@ -47,10 +61,26 @@ function revealLines(target: HTMLElement, reduced: boolean) {
     onSplit: (split) =>
       gsap.fromTo(split.lines, plan.from, {
         ...plan.to,
-        duration: 1,
-        stagger: 0.09,
+        duration: 1.1,
+        stagger: 0.1,
         ease: "power4.out",
         scrollTrigger: { trigger: target, start: ENTER, once: true },
+      }),
+  });
+}
+
+function scrubWords(target: HTMLElement, reduced: boolean) {
+  const plan = motionPlan("words", reduced);
+  if (!plan) return;
+  SplitText.create(target, {
+    type: "words",
+    autoSplit: true,
+    onSplit: (split) =>
+      gsap.fromTo(split.words, plan.from, {
+        ...plan.to,
+        ease: "none",
+        stagger: 0.12,
+        scrollTrigger: { trigger: target, start: "top 78%", end: "bottom 45%", scrub: true },
       }),
   });
 }
@@ -73,16 +103,13 @@ export function useScrollReveal(page: string) {
         onEnter(target, "line", reduced, 1.2);
       }
       for (const target of elements(motionSelector("parallax"))) {
-        withScroll(target, target.parentElement ?? target, "parallax", reduced);
+        parallax(target, reduced);
       }
-      for (const target of elements(motionSelector("zoom"))) {
-        withScroll(target, target.closest("section") ?? target, "zoom", reduced);
+      for (const target of elements(motionSelector("float"))) {
+        float(target, reduced);
       }
-      for (const target of elements(motionSelector("drift", "left"))) {
-        withScroll(target, target.closest("section") ?? target, "drift-left", reduced, "top top");
-      }
-      for (const target of elements(motionSelector("drift", "right"))) {
-        withScroll(target, target.closest("section") ?? target, "drift-right", reduced, "top top");
+      for (const target of elements(motionSelector("words"))) {
+        scrubWords(target, reduced);
       }
     },
     { dependencies: [page, reduced], revertOnUpdate: true }

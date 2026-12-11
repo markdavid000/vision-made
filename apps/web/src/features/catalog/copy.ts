@@ -21,9 +21,6 @@ export const catalogCopy = {
   breadcrumbLabel: "You are here",
   crumbSeparator: "/",
   emptyCategory: "Nothing here yet. New pieces are on the way.",
-  collectionHeading: "The collection",
-  indexLabel: "Categories",
-  indexNumber: (n: number) => String(n).padStart(2, "0"),
   kinds: {
     "tracksuit-top": "Tracksuit top",
     "tracksuit-trousers": "Tracksuit trousers",

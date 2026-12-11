@@ -48,9 +48,10 @@ Editorial studio photographs kept for the landing page's scroll sections, not fo
 
 AI photographs generated with Higgsfield Soul 2.0 on 2026-12-10 as stand-ins until the owner's own shoot. Each is replaced one for one by a real photo and removed in the same change.
 
-| File                                | Shows                                   | Edits                                  |
-| ----------------------------------- | --------------------------------------- | -------------------------------------- |
-| `editorial/suit-oxblood-studio.jpg` | Oxblood suit, studio, charcoal backdrop | Printed text cropped off the left edge |
+| File                                 | Shows                                   | Edits                                            |
+| ------------------------------------ | --------------------------------------- | ------------------------------------------------ |
+| `editorial/suit-oxblood-studio.jpg`  | Oxblood suit, studio, charcoal backdrop | Printed text cropped off the left edge           |
+| `editorial/suit-oxblood-cutout.webp` | The same model, cut out of the backdrop | Backdrop removed on this computer, saved as WebP |
 
 ### Free stock photography
 
@@ -64,7 +65,6 @@ Real photographs from [Unsplash](https://unsplash.com), downloaded on 2026-12-10
 | `editorial/suit-black-studio.jpg`      | Black suit, studio, hard light               | https://images.unsplash.com/photo-1787435946842-a01a34946d8a |
 | `editorial/suit-blue-studio.jpg`       | Sky-blue suit with flower, plaster wall      | https://images.unsplash.com/photo-1774636500128-5338eb2f09c9 |
 | `editorial/casual-shirt-studio.jpg`    | Linen shirt, studio, teal backdrop           | https://images.unsplash.com/photo-1709004915865-38bc70f4cb78 |
-| `editorial/casual-black-studio.jpg`    | Black shirt and trousers, studio shadow      | https://images.unsplash.com/photo-1764698072732-ea0230fc5d8e |
 | `editorial/casual-denim-studio.jpg`    | Denim set, studio floor pose                 | https://images.unsplash.com/photo-1756451182421-d2a1961638c9 |
 | `editorial/casual-white-studio.jpg`    | White set on black leather sofa              | https://images.unsplash.com/photo-1795389469058-72b8cc51cd38 |
 | `editorial/sportswear-run-sunrise.jpg` | Runner at sunrise on a track                 | https://images.unsplash.com/photo-1744060204728-f68e434a3edf |

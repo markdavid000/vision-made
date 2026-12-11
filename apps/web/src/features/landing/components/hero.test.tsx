@@ -8,10 +8,15 @@ describe("Hero", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Vision Made" })).toBeInTheDocument();
   });
 
-  it("hides the animated letters from screen readers", () => {
-    render(<Hero />);
-    const heading = screen.getByRole("heading", { level: 1 });
-    expect(heading.querySelector('[aria-hidden="true"]')).toHaveTextContent("VisionMade");
+  it("draws the giant letters for the eye only, around a described model", () => {
+    const { container } = render(<Hero />);
+    const letters = container.querySelectorAll('.hero-wordmark[aria-hidden="true"]');
+    expect([...letters].map((line) => line.textContent)).toEqual(["Vision", "Made"]);
+    expect(
+      screen.getByRole("img", {
+        name: "Model in an oxblood suit, standing in front of the words Vision Made",
+      })
+    ).toBeInTheDocument();
   });
 
   it("names the collection once for screen readers while the visible label scrambles", () => {
