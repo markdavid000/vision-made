@@ -2,7 +2,8 @@
 set -euo pipefail
 
 PORT="${SMOKE_PORT:-8799}"
-ROUTES=("/" "/robots.txt" "/sitemap.xml")
+ROUTES=("/" "/robots.txt" "/sitemap.xml" "/shop" "/shop/tracksuits" "/shop/tracksuits/black-tracksuit-top" "/products/black-tracksuit.jpg")
+MISSING_ROUTES=("/shop/shoes" "/shop/tracksuits/no-such-piece" "/shop/caps/black-tracksuit-top")
 HEADERS=(
   "strict-transport-security"
   "x-content-type-options"
@@ -41,6 +42,11 @@ for route in "${ROUTES[@]}"; do
   status="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://localhost:$PORT$route")"
   echo "$status $route"
   [ "$status" = "200" ] || FAILED=1
+done
+for route in "${MISSING_ROUTES[@]}"; do
+  status="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://localhost:$PORT$route")"
+  echo "$status $route (expected 404)"
+  [ "$status" = "404" ] || FAILED=1
 done
 
 RESPONSE_HEADERS="$(curl -s -D - -o /dev/null --max-time 30 "http://localhost:$PORT/" | tr '[:upper:]' '[:lower:]')"

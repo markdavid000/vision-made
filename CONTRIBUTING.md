@@ -116,7 +116,8 @@ feature branch ──squash──► dev ──merge──► staging ──merg
 | `staging` | Testing. Developed features are promoted here and tested. | `dev` only                 | the repository owner | Cloudflare `vision-made-staging` |
 | `main`    | Production. Tested features are promoted here.            | `staging` only             | the repository owner | Cloudflare `vision-made`         |
 
-- No direct pushes to any of the three. Every change arrives by pull request.
+- No direct pushes to any of the three. Every change arrives by pull request. Two GitHub rulesets enforce this, with no bypass for anyone, the owner included: **"dev: squash-merged features"** and **"staging and main: promotions by merge commit"**. Both block force pushes and deletion.
+- A merged feature branch is deleted automatically. Only `dev`, `staging` and `main` live on.
 - The `quality` check must pass before any merge.
 - The `branch flow` check rejects a pull request into `staging` that is not from `dev`, and one into `main` that is not from `staging`.
 - Feature pull requests into `dev` are squash-merged. Promotions use a merge commit.
@@ -213,7 +214,7 @@ Vision Made sells to everyone. Every word a customer reads lives in a feature's 
 ## Photography
 
 - Product and campaign photos follow the look ADR: studio shots for tracksuits, casual wear and suits; outdoor action shots for sportswear; square corners.
-- Placeholders live in `apps/web/public/placeholders/` and are listed in `apps/web/public/CREDITS.md` with how they were made.
+- Placeholder photos live in `apps/web/public/products/` (shop: garments on a plain background or worn in a studio, cropped to 3:4) and `apps/web/public/editorial/` (landing page only), and are listed in `apps/web/public/CREDITS.md` with where they came from.
 - No photo may show another brand's logo, name or mark.
 - When the owner's real photos arrive, each placeholder is replaced one for one and removed in the same change.
 

@@ -4,6 +4,9 @@ import { SECURITY_HEADERS } from "./src/config/security-headers";
 const nextConfig: NextConfig = {
   reactCompiler: true,
   agentRules: false,
+  images: {
+    unoptimized: true,
+  },
   async headers() {
     return [{ source: "/(.*)", headers: SECURITY_HEADERS }];
   },

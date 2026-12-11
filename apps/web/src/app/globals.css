@@ -5,6 +5,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-tone: var(--tone);
   --color-accent: var(--accent);
   --color-accent-hot: var(--accent-hot);
   --font-sans: var(--font-inter-tight);
@@ -14,10 +15,21 @@
 }
 
 :root {
+  --header-height: 6.5rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --header-height: 3.5rem;
+  }
+}
+
+:root {
   --background: #f7f3ee;
   --foreground: #0e0d0c;
   --muted: #6e6a66;
   --border: #d9d3cc;
+  --tone: #ebe5de;
   --accent: #6e0f1a;
   --accent-hot: #8a1424;
 }

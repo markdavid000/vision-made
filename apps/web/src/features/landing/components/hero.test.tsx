@@ -8,10 +8,16 @@ describe("Hero", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("VisionMade");
   });
 
-  it("lists every category the shop sells", () => {
+  it("names the collection", () => {
     render(<Hero />);
-    for (const category of ["Tracksuits", "Suits", "Sportswear", "Caps", "Beanies"]) {
-      expect(screen.getByText(category)).toBeInTheDocument();
-    }
+    expect(screen.getByText("Collection 01")).toBeInTheDocument();
+  });
+
+  it("leads to the shop", () => {
+    render(<Hero />);
+    expect(screen.getByRole("link", { name: "Shop the collection" })).toHaveAttribute(
+      "href",
+      "/shop"
+    );
   });
 });

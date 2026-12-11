@@ -3,7 +3,8 @@ set -euo pipefail
 
 PORT="${SMOKE_PORT:-3099}"
 BASE="http://localhost:$PORT"
-OPEN_ROUTES=("/" "/robots.txt" "/sitemap.xml")
+OPEN_ROUTES=("/" "/robots.txt" "/sitemap.xml" "/shop" "/shop/tracksuits" "/shop/tracksuits/black-tracksuit-top" "/products/black-tracksuit.jpg")
+MISSING_ROUTES=("/shop/shoes" "/shop/tracksuits/no-such-piece" "/shop/caps/black-tracksuit-top")
 LOG="$(mktemp)"
 
 pnpm exec next start --port "$PORT" >"$LOG" 2>&1 &
@@ -24,6 +25,11 @@ for route in "${OPEN_ROUTES[@]}"; do
   status="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$BASE$route")"
   echo "$status $route"
   [ "$status" = "200" ] || FAILED=1
+done
+for route in "${MISSING_ROUTES[@]}"; do
+  status="$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$BASE$route")"
+  echo "$status $route (expected 404)"
+  [ "$status" = "404" ] || FAILED=1
 done
 
 LANDING_LIMIT_KB=400
