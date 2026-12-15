@@ -1,10 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowIcon } from "@/components/shared/arrow-icon";
-import { RollText } from "@/components/shared/roll-text";
 import { routes } from "@/config/routes";
 import { motionProps } from "@/lib/motion";
 import { landingCopy } from "../copy";
+import { ActionLink } from "./action-link";
 
 export function SuitFeature() {
   const { feature } = landingCopy;
@@ -19,7 +17,7 @@ export function SuitFeature() {
           src="/editorial/suit-black-studio.jpg"
           alt={feature.alt}
           fill
-          sizes="100vw"
+          sizes="(min-width: 48rem) 112vw, 160vw"
           className="object-cover object-[50%_30%]"
         />
         <div className="absolute inset-0 bg-foreground/55" {...motionProps.part("shade")} />
@@ -40,28 +38,13 @@ export function SuitFeature() {
 
       <div className="absolute inset-x-0 bottom-0 z-10 grid grid-cols-12 items-end gap-x-4 gap-y-4 px-4 pb-6 text-background md:px-6 md:pb-8">
         <p
-          className="bracketed col-span-12 font-mono text-[0.68rem] tracking-widest uppercase md:col-span-3"
-          {...motionProps.part("copy")}
-        >
-          {feature.label}
-        </p>
-        <p
-          className="col-span-12 max-w-md text-lg leading-snug md:col-span-5 md:col-start-6"
+          className="col-span-12 max-w-md text-lg leading-snug md:col-span-6 md:text-xl"
           {...motionProps.part("copy")}
         >
           {feature.body}
         </p>
-        <div
-          className="col-span-12 md:col-span-2 md:col-start-11 md:text-right"
-          {...motionProps.part("copy")}
-        >
-          <Link
-            href={routes.category("suits")}
-            className="group inline-flex items-center gap-2 bg-accent px-4 py-3 font-mono text-[0.68rem] tracking-widest text-background uppercase hover:bg-accent-hot"
-          >
-            <RollText>{feature.link}</RollText>
-            <ArrowIcon />
-          </Link>
+        <div className="col-span-12 md:col-span-6 md:text-right" {...motionProps.part("copy")}>
+          <ActionLink href={routes.category("suits")}>{feature.link}</ActionLink>
         </div>
       </div>
 

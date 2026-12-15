@@ -1,11 +1,11 @@
-import { categoryOfProduct, getAllProducts, getCategorySummaries } from "@/features/catalog/server";
+import { categoryOfProduct, getAllProducts } from "@/features/catalog/server";
 import {
-  ClosingIndex,
-  DropRing,
-  EditStack,
+  CrossedRibbons,
+  DropStrip,
   Hero,
   IntroLoader,
   type LandingPiece,
+  Lookbook,
   Manifesto,
   NewArrivals,
   SuitFeature,
@@ -13,16 +13,13 @@ import {
 import { routes } from "@/config/routes";
 import { formatPrice } from "@/lib/money";
 
-const EDIT = [
-  "white-cap",
-  "yellow-pom-beanie",
-  "white-cargo-trousers",
-  "oxblood-tracksuit-trousers",
-  "yellow-cap",
-  "grey-tracksuit-trousers",
+const LOOKBOOK = [
+  "blue-check-suit",
+  "mint-tracksuit-trousers",
+  "slate-tracksuit-top",
   "navy-fisherman-beanie",
+  "seamless-set",
   "trucker-cap",
-  "orange-beanie",
 ];
 
 const ARRIVALS = [
@@ -36,7 +33,7 @@ const ARRIVALS = [
 ];
 
 export default async function HomePage() {
-  const [products, categories] = await Promise.all([getAllProducts(), getCategorySummaries()]);
+  const products = await getAllProducts();
   const pieces = (slugs: readonly string[]): LandingPiece[] =>
     slugs.flatMap((slug) => {
       const product = products.find((candidate) => candidate.slug === slug);
@@ -58,10 +55,10 @@ export default async function HomePage() {
         <Hero />
         <Manifesto />
         <SuitFeature />
-        <EditStack pieces={pieces(EDIT)} />
-        <DropRing />
+        <Lookbook pieces={pieces(LOOKBOOK)} />
+        <DropStrip />
+        <CrossedRibbons />
         <NewArrivals pieces={pieces(ARRIVALS)} />
-        <ClosingIndex categories={categories.map(({ slug, count }) => ({ slug, count }))} />
       </main>
     </>
   );

@@ -12,7 +12,6 @@ export const sharedCopy = {
     caps: "Caps",
     beanies: "Beanies",
   } satisfies Record<CategorySlug, string>,
-  whatsappButton: "Chat with us on WhatsApp",
   whatsappGreeting: "Hello Vision Made, I have a question.",
   socialNames: {
     instagram: "Instagram",
@@ -24,6 +23,7 @@ export const sharedCopy = {
     help: "Help",
     follow: "Follow",
     chat: "Chat on WhatsApp",
+    line: "Walk in. Get noticed.",
     promise: "Fixed prices. Order from anywhere in the world.",
     rights: "Vision Made. All rights reserved.",
   },

@@ -1,44 +1,44 @@
 const ATTRIBUTE = {
   reveal: "data-motion-reveal",
-  parallax: "data-motion-parallax",
-  line: "data-motion-line",
-  scramble: "data-motion-scramble",
   words: "data-motion-words",
-  float: "data-motion-float",
+  unfold: "data-motion-unfold",
   scene: "data-motion-scene",
   part: "data-motion-part",
 } as const;
 
 type MotionHook = keyof typeof ATTRIBUTE;
-type RevealStyle = "mask" | "lines" | "fade";
+type RevealStyle = "unfold";
 
-export type MotionScene = "depth" | "expand" | "fan" | "ring" | "veil";
+export type UnfoldSide = "right" | "down";
+
+export type MotionScene = "expand" | "load" | "drop" | "ribbons" | "showcase" | "rise";
 
 export type MotionPart =
-  | "back-left"
-  | "back-right"
-  | "figure"
-  | "meta"
   | "frame"
   | "title-left"
   | "title-right"
   | "shade"
   | "copy"
   | "circle"
-  | "stage"
-  | "card"
-  | "wheel"
-  | "veil"
-  | "tile";
+  | "strip"
+  | "row"
+  | "name"
+  | "fill"
+  | "count"
+  | "photo"
+  | "picture"
+  | "gate"
+  | "word"
+  | "doorway"
+  | "stamp"
+  | "track-left"
+  | "track-right";
 
 export const motionProps = {
   reveal: (style: RevealStyle) => ({ [ATTRIBUTE.reveal]: style }),
-  float: (speed: number) => ({ [ATTRIBUTE.float]: String(speed) }),
+  unfold: (side: UnfoldSide) => ({ [ATTRIBUTE.unfold]: side }),
   scene: (scene: MotionScene) => ({ [ATTRIBUTE.scene]: scene }),
   part: (part: MotionPart) => ({ [ATTRIBUTE.part]: part }),
-  parallax: { [ATTRIBUTE.parallax]: "" },
-  line: { [ATTRIBUTE.line]: "" },
-  scramble: { [ATTRIBUTE.scramble]: "" },
   words: { [ATTRIBUTE.words]: "" },
 };
 
@@ -46,13 +46,7 @@ export function motionSelector(hook: MotionHook, value?: string): string {
   return value === undefined ? `[${ATTRIBUTE[hook]}]` : `[${ATTRIBUTE[hook]}="${value}"]`;
 }
 
-export function floatSpeed(target: Element): number {
-  const speed = Number(target.getAttribute(ATTRIBUTE.float));
-  return Number.isFinite(speed) ? speed : 0;
-}
-
-export type MotionEffect =
-  "mask" | "lines" | "fade" | "line" | "parallax" | "words" | "float" | "scramble";
+export type MotionEffect = "fade" | "words";
 
 type MotionValues = Record<string, string | number>;
 
@@ -64,46 +58,53 @@ export interface MotionPlan {
 const FADE: MotionPlan = { from: { opacity: 0 }, to: { opacity: 1 } };
 
 const FULL: Record<MotionEffect, MotionPlan> = {
-  mask: { from: { clipPath: "inset(100% 0% 0% 0%)" }, to: { clipPath: "inset(0% 0% 0% 0%)" } },
-  lines: { from: { yPercent: 105 }, to: { yPercent: 0 } },
   fade: { from: { opacity: 0, y: 32 }, to: { opacity: 1, y: 0 } },
-  line: { from: { scaleX: 0 }, to: { scaleX: 1 } },
-  parallax: { from: { yPercent: -8, scale: 1.18 }, to: { yPercent: 8, scale: 1.18 } },
   words: { from: { opacity: 0.14 }, to: { opacity: 1 } },
-  float: { from: { yPercent: 0 }, to: { yPercent: -1 } },
-  scramble: FADE,
 };
-
-const STILL_WHEN_REDUCED: ReadonlySet<MotionEffect> = new Set([
-  "parallax",
-  "words",
-  "float",
-  "scramble",
-]);
 
 export function motionPlan(effect: MotionEffect, reduced: boolean): MotionPlan | null {
   if (!reduced) return FULL[effect];
-  return STILL_WHEN_REDUCED.has(effect) ? null : FADE;
+  return effect === "words" ? null : FADE;
 }
 
-export interface FanPose {
-  x: number;
-  y: number;
-  z: number;
-  rotationY: number;
+export interface RewindTurn {
+  progress: number;
+  time: number;
 }
 
-export function fanPose(index: number, count: number, spread: number): FanPose {
-  const middle = (count - 1) / 2;
-  const offset = index - middle;
-  return {
-    x: offset * spread,
-    y: -offset * spread * 0.3,
-    z: -index * spread * 0.3,
-    rotationY: -38,
-  };
+export function rewindTime(turn: RewindTurn, progress: number): number {
+  if (turn.progress <= 0) return 0;
+  return turn.time * Math.min(progress / turn.progress, 1);
 }
 
-export function ringRadius(panelWidth: number, panels: number): number {
-  return Math.round(panelWidth / (2 * Math.tan(Math.PI / panels)));
+export interface UnfoldPose {
+  clipPath: string;
+  xPercent: number;
+  yPercent: number;
+}
+
+export function unfoldPose(target: Element): UnfoldPose {
+  return target.getAttribute(ATTRIBUTE.unfold) === "down"
+    ? { clipPath: "inset(0% 0% 100% 0%)", xPercent: 0, yPercent: -22 }
+    : { clipPath: "inset(0% 100% 0% 0%)", xPercent: -22, yPercent: 0 };
+}
+
+const SLATS = 6;
+const LAG = 0.8;
+
+function percent(share: number): string {
+  return `${Number((share * 100).toFixed(2))}%`;
+}
+
+export function blindsPath(open: number): string {
+  const points = ["0% 100%"];
+  for (let slat = 0; slat < SLATS; slat += 1) {
+    const delay = (slat / (SLATS - 1)) * LAG;
+    const raised = Math.min(Math.max(open * (1 + LAG) - delay, 0), 1);
+    const edge = percent(1 - raised);
+    points.push(`${percent(slat / SLATS)} ${edge}`);
+    points.push(`${percent((slat + 1) / SLATS)} ${edge}`);
+  }
+  points.push("100% 100%");
+  return `polygon(${points.join(", ")})`;
 }

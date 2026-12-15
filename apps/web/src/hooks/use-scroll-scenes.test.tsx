@@ -1,5 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { blindsPath } from "@/lib/motion";
+import { gsap } from "./gsap";
 import { useScrollScenes } from "./use-scroll-scenes";
 
 const motion = vi.hoisted(() => {
@@ -22,49 +24,118 @@ const motion = vi.hoisted(() => {
 function Scenes() {
   useScrollScenes("/");
   return (
-    <main>
-      <section data-testid="depth" data-motion-scene="depth">
-        <span data-testid="figure" data-motion-part="figure" />
-      </section>
-      <section data-testid="fan" data-motion-scene="fan">
-        <ul data-motion-part="stage">
-          <li data-testid="card" data-motion-part="card" />
-          <li data-motion-part="card" />
-        </ul>
-      </section>
-      <section data-motion-scene="ring">
-        <ul data-testid="wheel" data-motion-part="wheel" />
-      </section>
-      <section data-motion-scene="veil">
-        <div data-testid="veil" data-motion-part="veil" />
-      </section>
-    </main>
+    <>
+      <main>
+        <section data-testid="load" data-motion-scene="load">
+          <p data-testid="name" data-motion-part="name">
+            <span data-testid="fill" data-motion-part="fill" />
+          </p>
+          <span data-testid="photo" data-motion-part="photo" />
+        </section>
+        <section data-motion-scene="drop">
+          <div data-testid="strip-frame" data-motion-part="frame">
+            <ul data-testid="strip" data-motion-part="strip" />
+          </div>
+          <div data-testid="gate" data-motion-part="gate">
+            <span data-motion-part="word">
+              <span data-motion-part="doorway" />
+            </span>
+          </div>
+        </section>
+        <section data-motion-scene="ribbons">
+          <div data-testid="stamp" data-motion-part="stamp">
+            <p data-testid="track-left" data-motion-part="track-left" />
+            <p data-testid="track-right" data-motion-part="track-right" />
+          </div>
+        </section>
+        <section data-testid="showcase" data-motion-scene="showcase">
+          <span data-testid="first-piece" data-motion-part="photo" />
+          <span data-testid="next-piece" data-motion-part="photo" />
+          <span data-testid="row" data-motion-part="row">
+            <a data-testid="first-name" data-motion-part="name" />
+            <a data-testid="next-name" data-motion-part="name" />
+          </span>
+        </section>
+      </main>
+      <footer data-motion-scene="rise">
+        <div data-motion-part="frame">
+          <span data-testid="footer-word" data-motion-part="word" />
+        </div>
+      </footer>
+    </>
   );
 }
 
 describe("useScrollScenes", () => {
-  it("fans the edit, turns the ring and veils the closing section when motion is allowed", () => {
+  it("keeps the footer name below its edge until the footer arrives", () => {
     motion.reduced = false;
     const { getByTestId, unmount } = render(<Scenes />);
-    expect(getByTestId("fan")).toHaveAttribute("data-fanned");
-    expect(getByTestId("wheel").style.transform).not.toBe("");
-    expect(getByTestId("veil").style.opacity).not.toBe("");
+    expect(Number(gsap.getProperty(getByTestId("footer-word"), "yPercent"))).toBe(100);
     unmount();
   });
 
-  it("puts the edit back into a plain row when it is removed", () => {
+  it("pins the drop strip still behind its letters", () => {
     motion.reduced = false;
-    const { getByTestId, rerender } = render(<Scenes />);
-    const fan = getByTestId("fan");
-    rerender(<main />);
-    expect(fan).not.toHaveAttribute("data-fanned");
+    const { getByTestId, unmount } = render(<Scenes />);
+    expect(getByTestId("strip").style.transform).toMatch(/^translate\(0px/);
+    expect(getByTestId("strip-frame").style.overflow).toBe("clip");
+    expect(getByTestId("gate").style.opacity).toBe("1");
+    unmount();
+  });
+
+  it("holds the lookbook name and photos back until the section arrives", () => {
+    motion.reduced = false;
+    const { getByTestId, unmount } = render(<Scenes />);
+    expect(getByTestId("load")).toHaveAttribute("data-overlap");
+    expect(getByTestId("fill").style.clipPath).toContain("100%");
+    expect(getByTestId("photo").style.clipPath).toBe("inset(0% 100% 0% 0%)");
+    unmount();
+  });
+
+  it("holds the ribbons back until they are stamped, with their words set to cross", () => {
+    motion.reduced = false;
+    const { getByTestId, unmount } = render(<Scenes />);
+    expect(getByTestId("stamp").style.visibility).toBe("hidden");
+    const shift = (id: string) => Number(gsap.getProperty(getByTestId(id), "xPercent"));
+    expect(shift("track-left") + shift("track-right")).toBeCloseTo(-30);
+    expect(shift("track-left")).not.toBe(shift("track-right"));
+    unmount();
+  });
+
+  it("lights up the first piece and keeps the next one shut and dimmed", () => {
+    motion.reduced = false;
+    const { getByTestId, unmount } = render(<Scenes />);
+    const showcase = getByTestId("showcase");
+    expect(showcase).toHaveAttribute("data-live");
+    expect(getByTestId("next-piece").style.clipPath).toBe(blindsPath(0));
+    expect(getByTestId("first-name").style.opacity).not.toBe("0.32");
+    expect(getByTestId("next-name").style.opacity).toBe("0.32");
+    unmount();
+    expect(showcase).not.toHaveAttribute("data-live");
   });
 
   it("leaves every scene still and in place when motion is reduced", () => {
     motion.reduced = true;
     const { getByTestId } = render(<Scenes />);
-    expect(getByTestId("fan")).not.toHaveAttribute("data-fanned");
-    for (const id of ["figure", "card", "wheel", "veil"]) {
+    expect(getByTestId("load")).not.toHaveAttribute("data-overlap");
+    expect(getByTestId("showcase")).not.toHaveAttribute("data-live");
+    for (const id of [
+      "footer-word",
+      "name",
+      "fill",
+      "photo",
+      "strip",
+      "strip-frame",
+      "gate",
+      "stamp",
+      "track-left",
+      "track-right",
+      "first-piece",
+      "next-piece",
+      "row",
+      "first-name",
+      "next-name",
+    ]) {
       expect(getByTestId(id).getAttribute("style"), id).toBeNull();
     }
     expect(document.querySelector(".pin-spacer")).toBeNull();

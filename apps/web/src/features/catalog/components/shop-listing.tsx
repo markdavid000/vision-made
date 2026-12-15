@@ -17,7 +17,7 @@ export function ShopListing({ title, products, active }: ShopListingProps) {
         <h1 className="col-span-12 text-[16vw] leading-[0.8] font-semibold tracking-tighter uppercase md:col-span-9 md:text-[11vw]">
           {title}
         </h1>
-        <p className="col-span-12 mt-4 font-mono text-xs tracking-widest text-muted uppercase md:col-span-3 md:mt-0 md:text-right">
+        <p className="col-span-12 mt-4 text-sm text-muted md:col-span-3 md:mt-0 md:text-right md:text-base">
           {catalogCopy.pieces(products.length)}
         </p>
       </div>

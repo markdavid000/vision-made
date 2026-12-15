@@ -8,7 +8,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 export const ENTER = "top 85%";
 
-function headerOffset(): number {
+export function headerOffset(): number {
   return document.querySelector("header")?.getBoundingClientRect().height ?? 0;
 }
 

@@ -33,5 +33,5 @@ Go through this before `staging` or `main` serves customers. Tick every line for
 - [ ] Sign up, confirm the email, sign in, reset the password, sign out.
 - [ ] Add pieces in two sizes, pay, see the order under My orders.
 - [ ] As the owner, add a product with photos in the studio and see it in the shop.
-- [ ] Floating WhatsApp button and every social link open the right page.
+- [ ] The footer WhatsApp link and every social link open the right page.
 - [ ] Check on a phone over a slow connection, and with reduced motion turned on.

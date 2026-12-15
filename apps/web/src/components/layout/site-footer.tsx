@@ -4,18 +4,22 @@ import { SocialIcon } from "@/components/shared/social-icon";
 import { brand, type SocialNetwork } from "@/config/brand";
 import { categorySlugs, routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
+import { motionProps } from "@/lib/motion";
 import { socialProfileLink, whatsappChatLink } from "@/lib/contact-links";
 
 const NETWORKS = Object.keys(brand.social) as SocialNetwork[];
-const HEADING = "mb-4 font-mono text-xs tracking-widest text-muted uppercase";
+const HEADING = "mb-4 text-sm text-muted";
 const LINK = "transition-colors hover:text-accent-hot focus-visible:text-accent-hot";
 
 export function SiteFooter() {
   return (
-    <footer className="section-ink reveal-footer bg-background text-foreground">
-      <div className="grid grid-cols-12 gap-x-4 gap-y-10 px-4 pt-16 pb-24 md:px-8 md:pb-10">
-        <p className="col-span-12 text-3xl leading-tight md:col-span-6 md:text-5xl">
-          {sharedCopy.footer.promise}
+    <footer
+      {...motionProps.scene("rise")}
+      className="section-ink reveal-footer overflow-clip bg-background text-foreground"
+    >
+      <div className="grid grid-cols-12 gap-x-4 gap-y-10 px-4 pt-14 pb-12 md:px-8 md:pt-20 md:pb-24">
+        <p className="col-span-12 font-serif text-[15vw] leading-[0.92] tracking-tight md:col-span-6 md:text-[6.4vw]">
+          {sharedCopy.footer.line}
         </p>
         <nav aria-label={sharedCopy.footer.shop} className="col-span-6 md:col-span-2">
           <h2 className={HEADING}>{sharedCopy.footer.shop}</h2>
@@ -58,15 +62,19 @@ export function SiteFooter() {
             ))}
           </ul>
         </div>
-        <p
-          aria-hidden="true"
-          className="col-span-12 text-[19vw] leading-[0.8] font-semibold tracking-tighter uppercase"
-        >
+      </div>
+      <div className="mx-4 flex flex-col gap-2 border-t py-5 text-sm md:mx-8 md:flex-row md:justify-between md:text-base">
+        <p>{sharedCopy.footer.promise}</p>
+        <p className="text-muted">{sharedCopy.footer.rights}</p>
+      </div>
+      <div
+        aria-hidden="true"
+        className="mt-4 flex h-[0.43em] justify-center overflow-hidden text-[21vw] leading-[0.74] font-bold tracking-[-0.045em] whitespace-nowrap text-border uppercase md:mt-6 md:text-[16.35vw]"
+        {...motionProps.part("frame")}
+      >
+        <span className="block shrink-0" {...motionProps.part("word")}>
           {siteConfig.name}
-        </p>
-        <p className="col-span-12 border-t pt-4 font-mono text-xs tracking-widest text-muted uppercase">
-          {sharedCopy.footer.rights}
-        </p>
+        </span>
       </div>
     </footer>
   );

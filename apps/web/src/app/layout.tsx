@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Instrument_Serif, Inter_Tight } from "next/font/google";
+import { Anton, Instrument_Serif, Inter_Tight } from "next/font/google";
 import { MotionLayer } from "@/components/layout/motion-layer";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -21,11 +20,11 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
 });
 
-const plexMono = IBM_Plex_Mono({
+const anton = Anton({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400",
   display: "swap",
-  variable: "--font-plex-mono",
+  variable: "--font-anton",
 });
 
 export const metadata: Metadata = {
@@ -45,13 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${interTight.variable} ${instrumentSerif.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${interTight.variable} ${instrumentSerif.variable} ${anton.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <SiteHeader />
         {children}
         <SiteFooter />
-        <WhatsAppButton />
         <MotionLayer />
       </body>
     </html>

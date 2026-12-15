@@ -13,7 +13,7 @@ export function IntroLoader() {
           <span className="block">{landingCopy.wordmark[0]}</span>
           <span className="block">{landingCopy.wordmark[1]}</span>
         </span>
-        <span className="intro-count font-mono text-xs tracking-widest" />
+        <span className="intro-count text-sm font-semibold tabular-nums" />
         <span className="intro-bar" />
       </div>
     </>

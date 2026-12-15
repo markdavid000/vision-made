@@ -1,10 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { LandingPiece } from "../types";
-import { ClosingIndex } from "./closing-index";
-import { DropRing } from "./drop-ring";
-import { EditStack } from "./edit-stack";
+import { CrossedRibbons } from "./crossed-ribbons";
+import { DropStrip } from "./drop-strip";
 import { IntroLoader } from "./intro-loader";
+import { Lookbook } from "./lookbook";
 import { Manifesto } from "./manifesto";
 import { NewArrivals } from "./new-arrivals";
 import { SuitFeature } from "./suit-feature";
@@ -51,24 +51,26 @@ describe("SuitFeature", () => {
   });
 });
 
-describe("EditStack", () => {
-  it("lists every piece with its price and works as a plain row until it is fanned", () => {
-    const { container } = render(<EditStack pieces={PIECES} />);
-    const links = within(screen.getByRole("list")).getAllByRole("link");
-    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+describe("Lookbook", () => {
+  it("has one readable heading and links every photo to its piece or category", () => {
+    const { container } = render(<Lookbook pieces={PIECES} />);
+    expect(screen.getAllByRole("heading", { name: "The lookbook" })).toHaveLength(1);
+    const photos = screen.getAllByRole("img").map((image) => image.closest("a"));
+    expect(photos.map((link) => link?.getAttribute("href"))).toEqual([
       "/shop/caps/white-cap",
       "/shop/suits/black-suit",
+      "/shop/casual",
     ]);
-    expect(links[1]).toHaveTextContent("₦150,000");
-    expect(container.querySelector("section")).not.toHaveAttribute("data-fanned");
+    expect(photos[1]).toHaveTextContent("₦150,000");
+    expect(container.querySelector(".load-count")).toBeEmptyDOMElement();
   });
 });
 
-describe("DropRing", () => {
-  it("links every panel of the ring to a category and describes each photo", () => {
-    render(<DropRing />);
+describe("DropStrip", () => {
+  it("links one panel to each category and describes each photo", () => {
+    render(<DropStrip />);
     const panels = within(screen.getByRole("list")).getAllByRole("link");
-    expect(panels).toHaveLength(10);
+    expect(panels).toHaveLength(6);
     expect(screen.getByRole("heading", { name: "Shop the collection" })).toBeInTheDocument();
     expect(new Set(panels.map((link) => link.getAttribute("href")))).toEqual(
       new Set([
@@ -86,34 +88,24 @@ describe("DropRing", () => {
   });
 });
 
-describe("NewArrivals", () => {
-  it("shows each piece with its name, price and a way in", () => {
-    render(<NewArrivals pieces={PIECES} />);
-    const items = within(screen.getByRole("list")).getAllByRole("listitem");
-    expect(items).toHaveLength(2);
-    expect(items[0]).toHaveTextContent("White cap");
-    expect(items[0]).toHaveTextContent("₦15,000");
-    expect(screen.getByRole("link", { name: "View all" })).toHaveAttribute("href", "/shop");
+describe("CrossedRibbons", () => {
+  it("is read out once while the repeated words stay for the eye only", () => {
+    const { container } = render(<CrossedRibbons />);
+    expect(screen.getByText("Vision Made. Do not blend in.")).toHaveClass("sr-only");
+    expect(container.querySelector('[aria-hidden="true"]')).toHaveTextContent("Do not blend in");
   });
 });
 
-describe("ClosingIndex", () => {
-  it("numbers each category, counts its pieces and links to it", () => {
-    render(
-      <ClosingIndex
-        categories={[
-          { slug: "tracksuits", count: 9 },
-          { slug: "caps", count: 1 },
-        ]}
-      />
+describe("NewArrivals", () => {
+  it("names each piece without a price and links to it", () => {
+    render(<NewArrivals pieces={PIECES} />);
+    const items = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(items).toHaveLength(2);
+    expect(within(items[0]).getByRole("link", { name: "White cap" })).toHaveAttribute(
+      "href",
+      "/shop/caps/white-cap"
     );
-    const links = within(screen.getByRole("list")).getAllByRole("link");
-    expect(links.map((link) => link.getAttribute("href"))).toEqual([
-      "/shop/tracksuits",
-      "/shop/caps",
-    ]);
-    expect(links[0]).toHaveTextContent("9 pieces");
-    expect(links[1]).toHaveTextContent("1 piece");
-    expect(screen.getByRole("heading", { name: "Made to be seen" })).toBeInTheDocument();
+    expect(items[0]).not.toHaveTextContent("₦");
+    expect(screen.getByRole("link", { name: "See every piece" })).toHaveAttribute("href", "/shop");
   });
 });
