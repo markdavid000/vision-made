@@ -1,8 +1,11 @@
+import type { CSSProperties } from "react";
 import type { CategorySlug } from "@/config/routes";
+import { motionProps } from "@/lib/motion";
 import { catalogCopy } from "../copy";
 import type { Product } from "../types";
 import { CategoryFilter } from "./category-filter";
 import { ProductGrid } from "./product-grid";
+import { ShopOpening } from "./shop-opening";
 
 interface ShopListingProps {
   title: string;
@@ -11,20 +14,26 @@ interface ShopListingProps {
 }
 
 export function ShopListing({ title, products, active }: ShopListingProps) {
+  const letters = { "--letters": title.length } as CSSProperties;
   return (
-    <div className="px-4 pt-10 pb-28 md:px-8">
-      <div className="grid grid-cols-12 items-end gap-x-4 border-b pb-6">
-        <h1 className="col-span-12 text-[16vw] leading-[0.8] font-semibold tracking-tighter uppercase md:col-span-9 md:text-[11vw]">
-          {title}
+    <div {...motionProps.scene("shelf")} className="shelf group/shelf pb-20" style={letters}>
+      <ShopOpening active={active} />
+      <div aria-hidden="true" className="shelf-room" {...motionProps.part("room")} />
+      <div
+        className="relative z-20 flex h-14 items-center gap-3 bg-background pl-4 group-data-live/shelf:sticky group-data-live/shelf:top-(--header-height) md:pl-8"
+        {...motionProps.part("bar")}
+      >
+        <h1 className="shelf-name" {...motionProps.part("name")}>
+          <span className="block">{title}</span>
         </h1>
-        <p className="col-span-12 mt-4 text-sm text-muted md:col-span-3 md:mt-0 md:text-right md:text-base">
+        <p className="shelf-count" {...motionProps.part("count")}>
           {catalogCopy.pieces(products.length)}
         </p>
-      </div>
-      <div className="py-6">
         <CategoryFilter active={active} />
       </div>
-      <ProductGrid products={products} />
+      <div className="px-4 pt-3 md:px-8 md:pt-6">
+        <ProductGrid products={products} />
+      </div>
     </div>
   );
 }

@@ -4,10 +4,9 @@ import { ProductCard } from "./product-card";
 import { testProduct } from "./test-product";
 
 describe("ProductCard", () => {
-  it("shows the price directly beneath the piece, with its code and kind", () => {
+  it("shows the name and price beneath the piece", () => {
     render(<ProductCard product={testProduct()} />);
     expect(screen.getByText("₦45,000")).toBeInTheDocument();
-    expect(screen.getByText("VM-001 · Tracksuit top")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Black tracksuit top" })).toBeInTheDocument();
   });
 

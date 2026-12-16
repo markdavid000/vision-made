@@ -11,6 +11,7 @@ interface Panel {
   photo: string;
   focus: string;
   ink: string;
+  shaded?: boolean;
 }
 
 const ON_DARK = "text-foreground";
@@ -51,7 +52,8 @@ const PANELS: readonly Panel[] = [
     slug: "beanies",
     photo: "/products/orange-beanie.jpg",
     focus: "object-[50%_60%]",
-    ink: ON_LIGHT,
+    ink: ON_DARK,
+    shaded: true,
   },
 ];
 
@@ -83,6 +85,9 @@ export function DropStrip() {
                       sizes="(min-width: 48rem) 90vw, 110vw"
                       className={`object-cover transition-transform duration-1000 group-hover:scale-[1.02] ${panel.focus}`}
                     />
+                    {panel.shaded ? (
+                      <span className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-background/80 to-transparent" />
+                    ) : null}
                     <span
                       className={`absolute bottom-3 left-3 text-[12vw] leading-[0.8] font-extrabold tracking-tighter uppercase md:bottom-6 md:left-6 md:text-[10vw] ${panel.ink}`}
                       {...motionProps.part("copy")}

@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BuyPiece } from "@/features/cart";
 import { isCategorySlug, ProductDetails } from "@/features/catalog";
-import { categoryOfProduct, getAllProducts, getProduct } from "@/features/catalog/server";
+import {
+  categoryOfProduct,
+  getAllProducts,
+  getCategoryProducts,
+  getProduct,
+} from "@/features/catalog/server";
+import { formatPrice } from "@/lib/money";
 
 export const dynamicParams = false;
 
@@ -27,10 +34,22 @@ export async function generateMetadata({
 export default async function ProductPage({ params }: PageProps<"/shop/[category]/[slug]">) {
   const { category, slug } = await params;
   const product = isCategorySlug(category) ? await getProduct(category, slug) : undefined;
-  if (!product) notFound();
+  if (!product || !isCategorySlug(category)) notFound();
+  const pieces = await getCategoryProducts(category);
+  const place = pieces.findIndex((piece) => piece.slug === slug);
+  const more = [...pieces.slice(place + 1), ...pieces.slice(0, place)];
   return (
     <main id="main" className="relative z-10 flex-1 bg-background">
-      <ProductDetails product={product} />
+      <ProductDetails product={product} more={more}>
+        <BuyPiece
+          key={product.slug}
+          piece={{
+            slug: product.slug,
+            price: formatPrice(product.price),
+            sizes: product.sizes,
+          }}
+        />
+      </ProductDetails>
     </main>
   );
 }

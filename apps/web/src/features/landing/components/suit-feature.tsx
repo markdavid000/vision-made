@@ -4,6 +4,23 @@ import { motionProps } from "@/lib/motion";
 import { landingCopy } from "../copy";
 import { ActionLink } from "./action-link";
 
+interface TitleProps {
+  className: string;
+}
+
+function Title({ className }: TitleProps) {
+  const { titleLeft, titleRight } = landingCopy.feature;
+  return (
+    <p
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-x-0 top-3 z-10 flex justify-between px-3 text-[16vw] leading-[0.8] font-extrabold tracking-tighter uppercase md:px-6 md:text-[17vw] ${className}`}
+    >
+      <span {...motionProps.part("title-left")}>{titleLeft}</span>
+      <span {...motionProps.part("title-right")}>{titleRight}</span>
+    </p>
+  );
+}
+
 export function SuitFeature() {
   const { feature } = landingCopy;
   return (
@@ -23,18 +40,13 @@ export function SuitFeature() {
         <div className="absolute inset-0 bg-foreground/55" {...motionProps.part("shade")} />
       </div>
 
-      <h2
-        id="feature-heading"
-        className="pointer-events-none absolute inset-x-0 top-3 z-10 flex justify-between px-3 text-[16vw] leading-[0.8] font-extrabold tracking-tighter text-background uppercase mix-blend-difference md:px-6 md:text-[17vw]"
-      >
-        <span className="sr-only">{feature.title}</span>
-        <span aria-hidden="true" {...motionProps.part("title-left")}>
-          {feature.titleLeft}
-        </span>
-        <span aria-hidden="true" {...motionProps.part("title-right")}>
-          {feature.titleRight}
-        </span>
+      <h2 id="feature-heading" className="sr-only">
+        {feature.title}
       </h2>
+      <Title className="text-background mix-blend-difference" />
+      <div className="absolute inset-0 z-10" {...motionProps.part("shade")}>
+        <Title className="text-background" />
+      </div>
 
       <div className="absolute inset-x-0 bottom-0 z-10 grid grid-cols-12 items-end gap-x-4 gap-y-4 px-4 pb-6 text-background md:px-6 md:pb-8">
         <p

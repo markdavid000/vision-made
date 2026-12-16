@@ -13,6 +13,16 @@ interface ProductImage {
   alt: string;
 }
 
+export interface SearchEntry {
+  href: string;
+  name: string;
+  price: string;
+  photo: string;
+  starter: boolean;
+  named: string;
+  described: string;
+}
+
 export interface Product {
   slug: string;
   code: string;

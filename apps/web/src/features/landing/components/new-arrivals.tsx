@@ -56,7 +56,7 @@ export function NewArrivals({ pieces }: NewArrivalsProps) {
               <span className="block" {...motionProps.part("row")}>
                 <Link
                   href={piece.href}
-                  className="block py-[0.1em] text-[6.6vw] leading-[1.12] font-medium tracking-tighter transition-colors hover:text-accent focus-visible:text-accent md:text-[min(3.9vw,calc(var(--stage)*0.066))]"
+                  className="flex min-h-[min(2.75rem,calc(var(--stage)*0.056))] items-center text-[6.6vw] leading-[1.12] font-medium tracking-tighter transition-colors hover:text-accent focus-visible:text-accent md:block md:min-h-0 md:py-[0.1em] md:text-[min(3.9vw,calc(var(--stage)*0.066))]"
                   {...motionProps.part("name")}
                 >
                   {piece.name}
