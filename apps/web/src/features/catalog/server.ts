@@ -1,7 +1,7 @@
 import type { CategorySlug } from "@/config/routes";
-import { categoryOf, findProduct, productsIn, summariseCategories } from "./lib/catalog";
+import { categoryOf, findProduct, productsIn } from "./lib/catalog";
 import { placeholderProducts } from "./lib/placeholder-products";
-import type { CategorySummary, Product } from "./types";
+import type { Product } from "./types";
 
 export async function getAllProducts(): Promise<readonly Product[]> {
   return placeholderProducts;
@@ -16,10 +16,6 @@ export async function getProduct(
   slug: string
 ): Promise<Product | undefined> {
   return findProduct(placeholderProducts, category, slug);
-}
-
-export async function getCategorySummaries(): Promise<CategorySummary[]> {
-  return summariseCategories(placeholderProducts);
 }
 
 export { categoryOf as categoryOfProduct };

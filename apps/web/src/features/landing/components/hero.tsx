@@ -1,29 +1,56 @@
-import Link from "next/link";
+import Image from "next/image";
 import { routes } from "@/config/routes";
+import { motionProps } from "@/lib/motion";
 import { landingCopy } from "../copy";
+import { ActionLink } from "./action-link";
+
+const DOORWAY = 3;
 
 export function Hero() {
-  const [first, second] = landingCopy.wordmark;
+  const { hero, wordmark } = landingCopy;
+  const [first, second] = wordmark;
   return (
-    <section className="grid min-h-[calc(100dvh-var(--header-height))] grid-cols-12 grid-rows-[auto_1fr_auto] gap-x-4 px-4 pt-6 pb-24 md:px-8 md:pb-28">
-      <p className="col-span-12 font-mono text-xs tracking-widest text-muted uppercase">
-        {landingCopy.season}
-      </p>
-      <h1 className="col-span-12 self-end text-[min(22vw,30dvh)] leading-[0.8] font-semibold tracking-tighter uppercase">
-        <span className="block">{first}</span>
-        <span className="block text-right">{second}</span>
-      </h1>
-      <div className="col-span-12 mt-6 grid grid-cols-12 gap-x-4 border-t pt-4">
-        <p className="col-span-12 text-2xl leading-tight md:col-span-6 md:text-4xl">
-          {landingCopy.line}
-          <em className="ml-[0.25em] font-serif text-accent">{landingCopy.lineAccent}</em>
-        </p>
-        <Link
-          href={routes.shop}
-          className="col-span-12 mt-4 self-end font-mono text-xs tracking-widest text-accent uppercase underline-offset-4 hover:text-accent-hot hover:underline md:col-span-6 md:mt-0 md:text-right"
+    <section className="px-2 pb-2 md:px-3 md:pb-3">
+      <h1 className="sr-only">{hero.title}</h1>
+      <div
+        className="relative isolate h-[calc(max(34rem,100svh-var(--header-height))-0.75rem)] overflow-clip bg-tone"
+        {...motionProps.part("frame")}
+      >
+        <Image
+          src="/editorial/hero-friends.jpg"
+          alt={hero.photoAlt}
+          fill
+          priority
+          sizes="(min-width: 48rem) 100vw, 300vw"
+          className="-z-10 object-cover object-[46%_50%] brightness-[0.78] md:object-[50%_22%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 -z-10 h-1/3 bg-linear-to-b from-foreground/55 to-transparent"
+        />
+        <p
+          className="absolute top-4 left-4 max-w-[10.5rem] text-sm leading-snug font-medium text-balance text-paper md:top-6 md:left-6 md:max-w-[17rem] md:text-lg lg:left-[26%]"
+          {...motionProps.part("copy")}
         >
-          {landingCopy.shopLink}
-        </Link>
+          {hero.line}
+        </p>
+        <div className="absolute top-4 right-4 md:top-6 md:right-6" {...motionProps.part("copy")}>
+          <ActionLink href={routes.shop}>{hero.shop}</ActionLink>
+        </div>
+        <p
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-[-0.13em] flex flex-col text-[37vw] leading-[0.74] font-bold tracking-[-0.06em] text-paper lowercase md:flex-row md:justify-center md:gap-[0.16em] md:text-[19.3vw]"
+          {...motionProps.part("name")}
+        >
+          <span className="hero-from-left relative" {...motionProps.part("word")}>
+            {first.slice(0, DOORWAY)}
+            <span className="inline-block" {...motionProps.part("doorway")}>
+              {first.charAt(DOORWAY)}
+            </span>
+            {first.slice(DOORWAY + 1)}
+          </span>
+          <span className="hero-from-right relative">{second}</span>
+        </p>
       </div>
     </section>
   );

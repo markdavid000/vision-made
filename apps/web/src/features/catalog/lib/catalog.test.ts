@@ -2,14 +2,7 @@ import { describe, expect, it } from "vitest";
 import { categorySlugs } from "@/config/routes";
 import { naira } from "@/lib/money";
 import type { Product } from "../types";
-import {
-  categoryOf,
-  findProduct,
-  isCategorySlug,
-  isSoldOut,
-  productsIn,
-  summariseCategories,
-} from "./catalog";
+import { categoryOf, findProduct, isCategorySlug, isSoldOut, productsIn } from "./catalog";
 import { placeholderProducts } from "./placeholder-products";
 
 const piece = (overrides: Partial<Product>): Product => ({
@@ -68,15 +61,11 @@ describe("isSoldOut", () => {
   });
 });
 
-describe("summariseCategories", () => {
-  it("skips a category with no pieces", () => {
-    expect(summariseCategories([piece({ kind: "cap" })]).map((c) => c.slug)).toEqual(["caps"]);
-  });
-});
-
 describe("placeholder products", () => {
   it("covers every category", () => {
-    expect(summariseCategories(placeholderProducts).map((c) => c.slug)).toEqual([...categorySlugs]);
+    for (const slug of categorySlugs) {
+      expect(productsIn(placeholderProducts, slug), slug).not.toHaveLength(0);
+    }
   });
 
   it("gives every piece a unique slug and code", () => {

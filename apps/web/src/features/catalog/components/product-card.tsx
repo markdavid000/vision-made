@@ -27,12 +27,12 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             className="object-cover mix-blend-multiply transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
           />
           {soldOut ? (
-            <span className="absolute top-2 left-2 bg-background px-2 py-1 font-mono text-[0.625rem] tracking-widest uppercase">
+            <span className="absolute top-2 left-2 bg-background px-2 py-1 text-xs font-medium">
               {catalogCopy.soldOut}
             </span>
           ) : null}
         </div>
-        <p className="mt-3 font-mono text-[0.625rem] tracking-widest text-muted uppercase">
+        <p className="mt-3 text-xs text-muted">
           {catalogCopy.micro(product.code, catalogCopy.kinds[product.kind])}
         </p>
         <h3 className="mt-1 text-sm transition-colors group-hover:text-accent md:text-base">

@@ -13,7 +13,7 @@ interface ProductDetailsProps {
   product: Product;
 }
 
-const MICRO = "font-mono text-xs tracking-widest text-muted uppercase";
+const MICRO = "text-sm text-muted";
 
 export function ProductDetails({ product }: ProductDetailsProps) {
   const category = categoryOf(product);
@@ -63,7 +63,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
             {product.sizes.map(({ size, inStock }) => (
               <label
                 key={size}
-                className="grid min-w-12 cursor-pointer place-items-center border px-3 py-3 font-mono text-sm transition-colors hover:border-foreground has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent has-disabled:cursor-not-allowed has-disabled:text-muted has-disabled:line-through has-disabled:hover:border-border"
+                className="grid min-w-12 cursor-pointer place-items-center border px-3 py-3 text-sm transition-colors hover:border-foreground has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent has-disabled:cursor-not-allowed has-disabled:text-muted has-disabled:line-through has-disabled:hover:border-border"
               >
                 <input
                   type="radio"
@@ -83,7 +83,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
           type="button"
           disabled
           aria-describedby="bag-soon"
-          className="mt-8 w-full cursor-not-allowed border py-4 font-mono text-xs tracking-widest text-muted uppercase"
+          className="mt-8 w-full cursor-not-allowed border py-4 text-base font-semibold text-muted"
         >
           {catalogCopy.addToBag}
         </button>
@@ -97,7 +97,7 @@ export function ProductDetails({ product }: ProductDetailsProps) {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 block w-full bg-accent py-4 text-center font-mono text-xs tracking-widest text-background uppercase transition-colors hover:bg-accent-hot focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="mt-4 block w-full bg-accent py-4 text-center text-base font-semibold text-background transition-colors hover:bg-accent-hot focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {catalogCopy.orderOnWhatsApp}
         </a>

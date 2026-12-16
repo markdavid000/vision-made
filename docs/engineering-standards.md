@@ -198,8 +198,8 @@ Vision Made sells to everyone. Customer-facing text describes what happens in th
 
 ## Motion
 
-- Motion follows the look ADR: kinetic headlines, mask reveals, pinned lookbook, blinds, scramble, line draw.
-- Every scroll effect lives in a hook (`useScrollReveal`, `usePinnedSequence`, `useTextScramble`) that creates a GSAP context and reverts it on cleanup.
+- Motion follows the look ADR: kinetic headlines, mask reveals, pinned lookbook, blinds, line draw.
+- Every scroll effect lives in a hook (`useScrollReveal`, `useScrollScenes`) that creates a GSAP context and reverts it on cleanup.
 - Animate only `transform`, `opacity` and `clip-path`.
 - `prefers-reduced-motion` turns every effect into a plain fade.
 - GSAP and Lenis load with `next/dynamic` after the page is interactive. Shopping works fully without them.

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default async function ShopPage() {
   const products = await getAllProducts();
   return (
-    <main id="main" className="flex-1">
+    <main id="main" className="relative z-10 flex-1 bg-background">
       <ShopListing title={pageCopy.shopTitle} products={products} active={null} />
     </main>
   );

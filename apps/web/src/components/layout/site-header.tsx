@@ -1,33 +1,22 @@
 import Link from "next/link";
 import { sharedCopy } from "@/components/shared/copy";
-import { categorySlugs, routes } from "@/config/routes";
+import { RollText } from "@/components/shared/roll-text";
+import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
+import { CategoryNav } from "./category-nav";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b bg-background">
-      <div className="grid h-(--header-height) grid-cols-12 content-center gap-x-4 gap-y-2 px-4 md:px-8">
+    <header className="sticky top-0 z-40 bg-background">
+      <div className="flex h-(--header-height) flex-col justify-center gap-2 px-4 md:flex-row md:items-center md:justify-between md:pr-3 md:pl-8">
         <Link
           href={routes.home}
           aria-label={sharedCopy.home}
-          className="col-span-12 text-sm font-semibold tracking-tight uppercase md:col-span-3"
+          className="group self-start text-xl leading-none font-bold tracking-tighter uppercase md:self-center md:text-2xl"
         >
-          {siteConfig.name}
+          <RollText>{siteConfig.name}</RollText>
         </Link>
-        <nav aria-label={sharedCopy.categoriesLabel} className="col-span-12 md:col-span-9">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs tracking-widest text-muted uppercase md:justify-end">
-            {categorySlugs.map((slug) => (
-              <li key={slug}>
-                <Link
-                  href={routes.category(slug)}
-                  className="transition-colors hover:text-accent focus-visible:text-accent"
-                >
-                  {sharedCopy.categories[slug]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <CategoryNav />
       </div>
     </header>
   );

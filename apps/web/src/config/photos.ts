@@ -1,0 +1,3 @@
+export const SMALL_PHOTO_WIDTHS = [400];
+export const SCREEN_PHOTO_WIDTHS = [800, 1200, 2400];
+export const PHOTO_WIDTHS = [...SMALL_PHOTO_WIDTHS, ...SCREEN_PHOTO_WIDTHS];

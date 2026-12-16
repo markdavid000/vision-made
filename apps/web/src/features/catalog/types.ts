@@ -1,4 +1,3 @@
-import type { CategorySlug } from "@/config/routes";
 import type { Kobo } from "@/lib/money";
 
 export type ProductKind =
@@ -23,10 +22,4 @@ export interface Product {
   description: string;
   sizes: readonly SizeStock[];
   images: readonly [ProductImage, ...ProductImage[]];
-}
-
-export interface CategorySummary {
-  slug: CategorySlug;
-  count: number;
-  cover: ProductImage;
 }

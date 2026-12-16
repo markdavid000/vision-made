@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @theme inline {
   --color-background: var(--background);
@@ -8,9 +9,10 @@
   --color-tone: var(--tone);
   --color-accent: var(--accent);
   --color-accent-hot: var(--accent-hot);
+  --color-paper: var(--paper);
   --font-sans: var(--font-inter-tight);
   --font-serif: var(--font-instrument-serif);
-  --font-mono: var(--font-plex-mono);
+  --font-poster: var(--font-anton);
   --radius: 0;
 }
 
@@ -20,7 +22,7 @@
 
 @media (width >= 48rem) {
   :root {
-    --header-height: 3.5rem;
+    --header-height: 4rem;
   }
 }
 
@@ -32,6 +34,7 @@
   --tone: #ebe5de;
   --accent: #6e0f1a;
   --accent-hot: #8a1424;
+  --paper: #f7f3ee;
 }
 
 .section-ink {
@@ -52,5 +55,132 @@
 
   ::selection {
     @apply bg-accent text-background;
+  }
+}
+
+@property --intro-count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+:root {
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: var(--foreground);
+  color: var(--background);
+  clip-path: inset(0 0 0 0);
+  animation: intro-lift 0.9s var(--ease-in-out-quart) 1.15s forwards;
+}
+
+.intro-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.intro-count {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  counter-reset: intro var(--intro-count);
+  animation: intro-count 1s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+.intro-count::after {
+  content: counter(intro) "%";
+}
+
+.intro-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  animation: intro-bar 1s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+
+:root[data-intro="seen"] .intro-loader {
+  display: none;
+}
+
+.hero-from-left,
+.hero-from-right {
+  animation: hero-meet 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1.35s backwards;
+}
+
+.hero-from-left {
+  --from: -112%;
+}
+
+.hero-from-right {
+  --from: 112%;
+}
+
+:root[data-intro="seen"] :is(.hero-from-left, .hero-from-right) {
+  animation-delay: 0.15s;
+}
+
+.load-name {
+  font-size: 22.7vw;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.load-count:not(:empty)::after {
+  content: "%";
+}
+
+@keyframes intro-count {
+  to {
+    --intro-count: 100;
+  }
+}
+
+@keyframes intro-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hero-meet {
+  from {
+    transform: translateX(var(--from));
+  }
+}
+
+@keyframes intro-lift {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loader {
+    display: none;
+  }
+
+  .hero-from-left,
+  .hero-from-right {
+    animation: none;
+  }
+}
+
+@media (width >= 48rem) and (height >= 46rem) {
+  .reveal-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
   }
 }

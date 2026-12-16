@@ -13,7 +13,7 @@ const LINK =
 export function CategoryFilter({ active }: CategoryFilterProps) {
   return (
     <nav aria-label={catalogCopy.filterLabel}>
-      <ul className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs tracking-widest text-muted uppercase">
+      <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted md:text-base">
         <li>
           <Link
             href={routes.shop}

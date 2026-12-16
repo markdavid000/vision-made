@@ -1,5 +1,5 @@
 import { categorySlugs, type CategorySlug } from "@/config/routes";
-import type { CategorySummary, Product, ProductKind } from "../types";
+import type { Product, ProductKind } from "../types";
 
 const CATEGORY_OF: Record<ProductKind, CategorySlug> = {
   "tracksuit-top": "tracksuits",
@@ -33,12 +33,4 @@ export function findProduct(
 
 export function isSoldOut(product: Product): boolean {
   return product.sizes.every((size) => !size.inStock);
-}
-
-export function summariseCategories(products: readonly Product[]): CategorySummary[] {
-  return categorySlugs.flatMap((slug) => {
-    const inCategory = productsIn(products, slug);
-    const first = inCategory[0];
-    return first ? [{ slug, count: inCategory.length, cover: first.images[0] }] : [];
-  });
 }
