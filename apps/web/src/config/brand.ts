@@ -1,5 +1,5 @@
 export const brand = {
-  whatsappNumber: "+234 000 000 0000",
+  whatsappNumber: "+234 814 159 3363",
   social: {
     instagram: "visionmade.placeholder",
     tiktok: "visionmade.placeholder",

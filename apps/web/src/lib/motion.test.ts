@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { blindsPath, motionProps, motionSelector, rewindTime, unfoldPose } from "./motion";
+import {
+  blindsPath,
+  driftWithin,
+  motionProps,
+  motionSelector,
+  rewindTime,
+  unfoldPose,
+} from "./motion";
 
 describe("motion attributes", () => {
   it("builds props and selectors that match each other", () => {
@@ -22,6 +29,17 @@ describe("rewindTime", () => {
   it("never runs past where the scroll turned, and is empty at the very top", () => {
     expect(rewindTime({ progress: 0.5, time: 3 }, 0.9)).toBe(3);
     expect(rewindTime({ progress: 0, time: 3 }, 0)).toBe(0);
+  });
+});
+
+describe("driftWithin", () => {
+  it("moves a word by a share of its width while there is room", () => {
+    expect(driftWithin(200, 40)).toBe(16);
+  });
+
+  it("stops short of the screen edge", () => {
+    expect(driftWithin(200, 12)).toBe(8);
+    expect(driftWithin(200, 2)).toBe(0);
   });
 });
 

@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Instrument_Serif, Inter_Tight } from "next/font/google";
 import { MotionLayer } from "@/components/layout/motion-layer";
+import { BottomBar } from "@/components/layout/bottom-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { getSearchEntries } from "@/features/catalog/server";
 import { siteConfig } from "@/config/site";
+import { priceBag } from "./bag-actions";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -39,7 +42,8 @@ export const viewport: Viewport = {
   themeColor: "#f7f3ee",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const pieces = await getSearchEntries();
   return (
     <html
       lang="en"
@@ -47,9 +51,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${interTight.variable} ${instrumentSerif.variable} ${anton.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <SiteHeader />
+        <SiteHeader pieces={pieces} priceBag={priceBag} />
         {children}
         <SiteFooter />
+        <BottomBar />
         <MotionLayer />
       </body>
     </html>

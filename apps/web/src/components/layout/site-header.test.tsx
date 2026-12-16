@@ -1,54 +1,28 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { sharedCopy } from "@/components/shared/copy";
 import { SiteHeader } from "./site-header";
 
-const location = vi.hoisted(() => ({ page: "/" }));
+const priceBag = async () => ({ lines: [], total: "₦0", canOrder: false });
 
-vi.mock("next/navigation", () => ({ usePathname: () => location.page }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
 describe("SiteHeader", () => {
-  beforeEach(() => {
-    location.page = "/";
-  });
-
-  it("leads with the brand name, which goes home", () => {
-    render(<SiteHeader />);
+  it("leads home from the brand name", () => {
+    render(<SiteHeader pieces={[]} priceBag={priceBag} />);
     expect(screen.getByRole("link", { name: sharedCopy.home })).toHaveAttribute("href", "/");
   });
 
-  it("links every category to its shop page", () => {
-    render(<SiteHeader />);
-    const nav = screen.getByRole("navigation", { name: sharedCopy.categoriesLabel });
-    const expected = [
-      ["Tracksuits", "/shop/tracksuits"],
-      ["Suits", "/shop/suits"],
-      ["Casual", "/shop/casual"],
-      ["Sportswear", "/shop/sportswear"],
-      ["Caps", "/shop/caps"],
-      ["Beanies", "/shop/beanies"],
-    ];
-    expect(within(nav).getAllByRole("link")).toHaveLength(expected.length);
-    for (const [name, href] of expected) {
-      expect(within(nav).getByRole("link", { name })).toHaveAttribute("href", href);
-    }
+  it("offers the menu, search and the bag", () => {
+    render(<SiteHeader pieces={[]} priceBag={priceBag} />);
+    expect(screen.getByRole("button", { name: "Open the menu" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Search" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Bag, empty" })).toBeInTheDocument();
   });
 
-  it("marks the category being viewed, on its pieces too", () => {
-    location.page = "/shop/suits/black-suit";
-    render(<SiteHeader />);
-    expect(screen.getByRole("link", { name: "Suits" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "Caps" })).not.toHaveAttribute("aria-current");
-  });
-
-  it("raises the oxblood block under a link and drops it when the pointer leaves", () => {
-    const { container } = render(<SiteHeader />);
-    const block = container.querySelector(".bg-accent");
-    const item = screen.getByRole("link", { name: "Suits" }).closest("li") as HTMLElement;
-    expect(block).toHaveClass("translate-y-full");
-    fireEvent.pointerEnter(item, { pointerType: "mouse" });
-    expect(block).not.toHaveClass("translate-y-full");
-    fireEvent.pointerLeave(item.parentElement as HTMLElement);
-    expect(block).toHaveClass("translate-y-full");
+  it("opens a WhatsApp chat from contact us", () => {
+    render(<SiteHeader pieces={[]} priceBag={priceBag} />);
+    const contact = screen.getByRole("link", { name: sharedCopy.contact });
+    expect(contact.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/2348141593363\?/);
   });
 });

@@ -10,7 +10,8 @@ type RevealStyle = "unfold";
 
 export type UnfoldSide = "right" | "down";
 
-export type MotionScene = "open" | "expand" | "load" | "drop" | "ribbons" | "showcase" | "rise";
+export type MotionScene =
+  "open" | "expand" | "load" | "drop" | "ribbons" | "showcase" | "rise" | "shelf";
 
 export type MotionPart =
   | "frame"
@@ -30,6 +31,7 @@ export type MotionPart =
   | "word"
   | "doorway"
   | "room"
+  | "bar"
   | "sentence"
   | "stamp"
   | "track-left"
@@ -54,6 +56,13 @@ export interface RewindTurn {
 export function rewindTime(turn: RewindTurn, progress: number): number {
   if (turn.progress <= 0) return 0;
   return turn.time * Math.min(progress / turn.progress, 1);
+}
+
+const DRIFT = 0.08;
+const EDGE = 4;
+
+export function driftWithin(width: number, room: number): number {
+  return Math.max(Math.min(width * DRIFT, room - EDGE), 0);
 }
 
 export interface UnfoldPose {

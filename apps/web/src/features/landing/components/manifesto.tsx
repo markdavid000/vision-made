@@ -22,7 +22,7 @@ export function Manifesto() {
       {...motionProps.part("room")}
     >
       <p
-        className="text-[9vw] leading-[1.02] font-light tracking-tight md:text-[5.6vw]"
+        className="text-[10.4vw] leading-[1.02] font-light tracking-tight md:text-[5.6vw]"
         {...motionProps.part("sentence")}
       >
         {manifesto.before}

@@ -1,7 +1,8 @@
-import { rewindTime, type RewindTurn } from "@/lib/motion";
+import { driftWithin, rewindTime, type RewindTurn } from "@/lib/motion";
 import { gsap, headerOffset, partsOf, pinStart, sceneRoots, ScrollTrigger, useGSAP } from "./gsap";
 import { blinds } from "./blinds";
 import { openName } from "./open-name";
+import { shelf } from "./shelf";
 import { unfold } from "./unfold";
 import { useReducedMotion } from "./use-reduced-motion";
 
@@ -43,9 +44,16 @@ function rise(root: HTMLElement) {
 }
 
 function expand(root: HTMLElement) {
+  const before = (_: number, title: HTMLElement) =>
+    -driftWithin(title.offsetWidth, title.offsetLeft);
+  const after = (_: number, title: HTMLElement) =>
+    driftWithin(title.offsetWidth, root.clientWidth - title.offsetLeft - title.offsetWidth);
   const start = () => (isPhone() ? "inset(28% 14% 28% 14%)" : "inset(22% 37% 22% 37%)");
   gsap
-    .timeline({ defaults: { ease: "none" }, scrollTrigger: pinned(root, "+=260%") })
+    .timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: pinned(root, () => (isPhone() ? "+=180%" : "+=260%")),
+    })
     .fromTo(
       partsOf(root, "frame"),
       { clipPath: start, rotation: -6, scale: 1.12 },
@@ -58,8 +66,8 @@ function expand(root: HTMLElement) {
       },
       0
     )
-    .fromTo(partsOf(root, "title-left"), { xPercent: 0 }, { xPercent: -8, duration: 0.55 }, 0)
-    .fromTo(partsOf(root, "title-right"), { xPercent: 0 }, { xPercent: 8, duration: 0.55 }, 0)
+    .fromTo(partsOf(root, "title-left"), { x: 0 }, { x: before, duration: 0.55 }, 0)
+    .fromTo(partsOf(root, "title-right"), { x: 0 }, { x: after, duration: 0.55 }, 0)
     .fromTo(partsOf(root, "shade"), { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.45)
     .fromTo(
       partsOf(root, "copy"),
@@ -148,6 +156,7 @@ const FILL = 0.72;
 const TALLEST = 1.45;
 const OPENING = 1.2;
 const REST = 0.12;
+const SLIP = 0.35;
 
 function drop(root: HTMLElement) {
   const [frame] = partsOf(root, "frame");
@@ -204,8 +213,8 @@ function drop(root: HTMLElement) {
     .fromTo(
       partsOf(strip, "copy"),
       { y: tuck },
-      { y: 0, ease: "power1.inOut", duration: screens(OPENING / 2) },
-      0
+      { y: 0, ease: "power1.inOut", duration: screens(OPENING * SLIP) },
+      screens(OPENING * SLIP)
     )
     .fromTo(
       strip,
@@ -264,6 +273,7 @@ function ribbons(root: HTMLElement) {
 }
 
 const STEP = 0.7;
+const PHONE_STEP = 0.5;
 const SETTLE = 0.35;
 const DIMMED = 0.32;
 
@@ -274,7 +284,10 @@ function showcase(root: HTMLElement) {
   const [first, ...rest] = photos;
   if (!first) return () => root.removeAttribute("data-live");
   const timeline = gsap.timeline({
-    scrollTrigger: pinned(root, () => `+=${photos.length * STEP * window.innerHeight}`),
+    scrollTrigger: pinned(
+      root,
+      () => `+=${photos.length * (isPhone() ? PHONE_STEP : STEP) * window.innerHeight}`
+    ),
   });
   gsap.set(names.slice(1), { opacity: DIMMED });
   rest.forEach((photo, index) => {
@@ -336,6 +349,7 @@ export function useScrollScenes(page: string) {
       undo.push(...sceneRoots("drop").map(drop));
       for (const root of sceneRoots("ribbons")) ribbons(root);
       undo.push(...sceneRoots("showcase").map(showcase));
+      undo.push(...sceneRoots("shelf").map(shelf));
       for (const root of sceneRoots("rise")) rise(root);
       return () => undo.forEach((restore) => restore());
     },

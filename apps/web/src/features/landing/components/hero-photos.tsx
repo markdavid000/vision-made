@@ -59,7 +59,7 @@ export function HeroPhotos() {
         <div className="absolute inset-x-0 top-0 z-30 h-1/3 bg-linear-to-b from-foreground/55 to-transparent" />
       </div>
       <div
-        className="absolute inset-x-4 top-2 flex items-center gap-2 text-paper md:inset-x-6 md:top-3"
+        className="absolute inset-x-4 -top-0.5 flex items-center gap-2 text-paper md:inset-x-6 md:top-0.5"
         {...motionProps.part("copy")}
       >
         {PHOTOS.map((photo, index) => (
@@ -69,7 +69,7 @@ export function HeroPhotos() {
             aria-label={photos.show[photo.id]}
             aria-current={index === current}
             onClick={() => show(index)}
-            className="group flex h-6 flex-1 cursor-pointer items-center"
+            className="group flex h-11 flex-1 cursor-pointer items-center"
           >
             <span className="relative block h-0.5 w-full bg-paper/40 transition-colors group-hover:bg-paper/70">
               {index === current && (
@@ -86,7 +86,7 @@ export function HeroPhotos() {
           type="button"
           aria-label={paused ? photos.play : photos.pause}
           onClick={togglePaused}
-          className="-mr-1.5 flex size-6 cursor-pointer items-center justify-center motion-reduce:hidden"
+          className="-mr-4 flex size-11 cursor-pointer items-center justify-center motion-reduce:hidden"
         >
           <svg aria-hidden="true" viewBox="0 0 12 12" fill="currentColor" className="size-3">
             <path d={paused ? "M2 1v10l9-5z" : "M2 1h3v10H2zM7 1h3v10H7z"} />

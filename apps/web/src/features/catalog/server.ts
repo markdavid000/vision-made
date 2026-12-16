@@ -1,10 +1,15 @@
 import type { CategorySlug } from "@/config/routes";
 import { categoryOf, findProduct, productsIn } from "./lib/catalog";
 import { placeholderProducts } from "./lib/placeholder-products";
-import type { Product } from "./types";
+import { toSearchEntries } from "./lib/search";
+import type { Product, SearchEntry } from "./types";
 
 export async function getAllProducts(): Promise<readonly Product[]> {
   return placeholderProducts;
+}
+
+export async function getSearchEntries(): Promise<SearchEntry[]> {
+  return toSearchEntries(placeholderProducts);
 }
 
 export async function getCategoryProducts(category: CategorySlug): Promise<Product[]> {

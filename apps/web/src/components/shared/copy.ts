@@ -4,6 +4,10 @@ import type { CategorySlug } from "@/config/routes";
 export const sharedCopy = {
   home: "Vision Made home",
   categoriesLabel: "Shop by category",
+  menu: { open: "Open the menu", close: "Close the menu", name: "Menu", shut: "Close" },
+  contact: "Contact us",
+  bottomBar: { label: "Store", home: "Home", shop: "Shop", chat: "Chat" },
+  everything: "Everything",
   categories: {
     tracksuits: "Tracksuits",
     suits: "Suits",

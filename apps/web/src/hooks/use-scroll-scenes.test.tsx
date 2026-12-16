@@ -124,6 +124,14 @@ describe("useScrollScenes", () => {
     unmount();
   });
 
+  it("keeps the category names tucked away until the letters have begun to grow", () => {
+    motion.reduced = false;
+    const { getByTestId, unmount } = render(<Scenes />);
+    const [slide] = gsap.getTweensOf(getByTestId("panel-words"));
+    expect(slide.startTime()).toBeGreaterThanOrEqual(window.innerHeight * 0.3);
+    unmount();
+  });
+
   it("holds the lookbook name and photos back until the section arrives", () => {
     motion.reduced = false;
     const { getByTestId, unmount } = render(<Scenes />);
