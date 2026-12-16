@@ -26,6 +26,21 @@ function Scenes() {
   return (
     <>
       <main>
+        <div data-testid="open" data-motion-scene="open">
+          <div data-motion-part="frame">
+            <a data-testid="open-copy" data-motion-part="copy" />
+            <p data-testid="open-name" data-motion-part="name">
+              <span data-motion-part="word">
+                <span data-motion-part="doorway" />
+              </span>
+            </p>
+          </div>
+          <section data-testid="room" data-motion-part="room">
+            <p data-testid="sentence" data-motion-part="sentence">
+              We cut
+            </p>
+          </section>
+        </div>
         <section data-testid="load" data-motion-scene="load">
           <p data-testid="name" data-motion-part="name">
             <span data-testid="fill" data-motion-part="fill" />
@@ -74,6 +89,21 @@ describe("useScrollScenes", () => {
     unmount();
   });
 
+  it("lays the sentence inside the hero letter, faint until the scroll fills it", () => {
+    motion.reduced = false;
+    const { getByTestId, unmount } = render(<Scenes />);
+    const opening = getByTestId("open");
+    const sentence = getByTestId("sentence");
+    expect(opening).toHaveAttribute("data-open");
+    expect(getByTestId("room").style.clipPath).toContain("inset(");
+    const words = [...sentence.querySelectorAll("div")];
+    expect(words.map((word) => word.textContent)).toEqual(["We", "cut"]);
+    for (const word of words) expect(word.style.opacity).toBe("0.14");
+    unmount();
+    expect(opening).not.toHaveAttribute("data-open");
+    expect(sentence.querySelector("div")).toBeNull();
+  });
+
   it("pins the drop strip still behind its letters", () => {
     motion.reduced = false;
     const { getByTestId, unmount } = render(<Scenes />);
@@ -117,10 +147,15 @@ describe("useScrollScenes", () => {
   it("leaves every scene still and in place when motion is reduced", () => {
     motion.reduced = true;
     const { getByTestId } = render(<Scenes />);
+    expect(getByTestId("open")).not.toHaveAttribute("data-open");
     expect(getByTestId("load")).not.toHaveAttribute("data-overlap");
     expect(getByTestId("showcase")).not.toHaveAttribute("data-live");
     for (const id of [
       "footer-word",
+      "open-copy",
+      "open-name",
+      "room",
+      "sentence",
       "name",
       "fill",
       "photo",

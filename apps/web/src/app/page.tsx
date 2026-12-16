@@ -2,12 +2,11 @@ import { categoryOfProduct, getAllProducts } from "@/features/catalog/server";
 import {
   CrossedRibbons,
   DropStrip,
-  Hero,
   IntroLoader,
   type LandingPiece,
   Lookbook,
-  Manifesto,
   NewArrivals,
+  Opening,
   SuitFeature,
 } from "@/features/landing";
 import { routes } from "@/config/routes";
@@ -52,8 +51,7 @@ export default async function HomePage() {
     <>
       <IntroLoader />
       <main id="main" className="relative z-10 flex-1 bg-background">
-        <Hero />
-        <Manifesto />
+        <Opening />
         <SuitFeature />
         <Lookbook pieces={pieces(LOOKBOOK)} />
         <DropStrip />

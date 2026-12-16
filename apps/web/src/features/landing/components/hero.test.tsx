@@ -13,9 +13,16 @@ describe("Hero", () => {
     expect(screen.getAllByRole("img")).toHaveLength(1);
     expect(
       screen.getByRole("img", {
-        name: /^Three men in beanies/,
+        name: /^Four friends in bright/,
       })
     ).toBeInTheDocument();
+  });
+
+  it("sends the two halves of the name in from opposite sides, with one letter to pass through", () => {
+    const { container } = render(<Hero />);
+    expect(container.querySelector(".hero-from-left")).toHaveTextContent("Vision");
+    expect(container.querySelector(".hero-from-right")).toHaveTextContent("Made");
+    expect(container.querySelector("[data-motion-part='doorway']")).toHaveTextContent("i");
   });
 
   it("leads to the shop", () => {

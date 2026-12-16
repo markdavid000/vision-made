@@ -6,8 +6,6 @@ import { type MotionPart, type MotionScene, motionSelector } from "@/lib/motion"
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-export const ENTER = "top 85%";
-
 export function headerOffset(): number {
   return document.querySelector("header")?.getBoundingClientRect().height ?? 0;
 }

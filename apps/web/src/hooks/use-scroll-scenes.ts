@@ -1,6 +1,7 @@
 import { rewindTime, type RewindTurn } from "@/lib/motion";
 import { gsap, headerOffset, partsOf, pinStart, sceneRoots, ScrollTrigger, useGSAP } from "./gsap";
 import { blinds } from "./blinds";
+import { openName } from "./open-name";
 import { unfold } from "./unfold";
 import { useReducedMotion } from "./use-reduced-motion";
 
@@ -312,8 +313,9 @@ export function useScrollScenes(page: string) {
   useGSAP(
     () => {
       if (reduced) return;
+      const undo = sceneRoots("open").map(openName);
       for (const root of sceneRoots("expand")) expand(root);
-      const undo = sceneRoots("load").map(load);
+      undo.push(...sceneRoots("load").map(load));
       undo.push(...sceneRoots("drop").map(drop));
       for (const root of sceneRoots("ribbons")) ribbons(root);
       undo.push(...sceneRoots("showcase").map(showcase));

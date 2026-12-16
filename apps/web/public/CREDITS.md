@@ -48,9 +48,9 @@ Editorial studio photographs kept for the landing page's scroll sections, not fo
 
 A real photograph from [Pexels](https://www.pexels.com), downloaded on 2026-12-15 under the [Pexels License](https://www.pexels.com/license/), which allows free commercial use without permission. Checked for other brands' logos and text. Saved in four widths, up to 3500 pixels.
 
-| File                         | Shows                                         | Source                                |
-| ---------------------------- | --------------------------------------------- | ------------------------------------- |
-| `editorial/hero-outdoor.jpg` | Three men in beanies, hoodies, padded jackets | https://www.pexels.com/photo/7026766/ |
+| File                         | Shows                                           | Source                                 |
+| ---------------------------- | ----------------------------------------------- | -------------------------------------- |
+| `editorial/hero-friends.jpg` | Two men and two women in bright printed outfits | https://www.pexels.com/photo/13634354/ |
 
 ### Free stock photography
 

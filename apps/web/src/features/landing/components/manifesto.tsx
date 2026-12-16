@@ -17,10 +17,13 @@ function InlinePhoto({ src }: InlinePhotoProps) {
 export function Manifesto() {
   const { manifesto } = landingCopy;
   return (
-    <section className="px-4 py-24 md:px-8 md:py-40">
+    <section
+      className="px-4 py-24 group-data-open/opening:absolute group-data-open/opening:inset-0 group-data-open/opening:flex group-data-open/opening:items-center group-data-open/opening:py-0 md:px-8 md:py-40 md:group-data-open/opening:py-0"
+      {...motionProps.part("room")}
+    >
       <p
         className="text-[9vw] leading-[1.02] font-light tracking-tight md:text-[5.6vw]"
-        {...motionProps.words}
+        {...motionProps.part("sentence")}
       >
         {manifesto.before}
         <InlinePhoto src="/editorial/suit-tan-studio.jpg" />

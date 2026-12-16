@@ -1,28 +1,22 @@
-import { type MotionEffect, motionPlan, motionSelector } from "@/lib/motion";
-import { ENTER, gsap, partsOf, ScrollTrigger, SplitText, useGSAP } from "./gsap";
+import { motionSelector } from "@/lib/motion";
+import { gsap, partsOf, ScrollTrigger, useGSAP } from "./gsap";
 import { unfold } from "./unfold";
 import { useReducedMotion } from "./use-reduced-motion";
 
-function elements(selector: string): HTMLElement[] {
-  return gsap.utils.toArray<HTMLElement>(selector);
+function fadeIn(row: HTMLElement) {
+  gsap.fromTo(
+    row,
+    { opacity: 0 },
+    {
+      opacity: 1,
+      duration: 0.6,
+      ease: "power3.out",
+      scrollTrigger: { trigger: row, start: "top 85%", once: true },
+    }
+  );
 }
 
-function onEnter(target: Element, effect: MotionEffect, reduced: boolean, duration = 1.1) {
-  const plan = motionPlan(effect, reduced);
-  if (!plan) return;
-  gsap.fromTo(target, plan.from, {
-    ...plan.to,
-    duration: reduced ? 0.6 : duration,
-    ease: "power3.out",
-    scrollTrigger: { trigger: target, start: ENTER, once: true },
-  });
-}
-
-function unfoldPhotos(row: HTMLElement, reduced: boolean) {
-  if (reduced) {
-    onEnter(row, "fade", true);
-    return;
-  }
+function unfoldPhotos(row: HTMLElement) {
   ScrollTrigger.create({
     trigger: row,
     start: "top 70%",
@@ -31,32 +25,14 @@ function unfoldPhotos(row: HTMLElement, reduced: boolean) {
   });
 }
 
-function scrubWords(target: HTMLElement, reduced: boolean) {
-  const plan = motionPlan("words", reduced);
-  if (!plan) return;
-  SplitText.create(target, {
-    type: "words",
-    autoSplit: true,
-    onSplit: (split) =>
-      gsap.fromTo(split.words, plan.from, {
-        ...plan.to,
-        ease: "none",
-        stagger: 0.12,
-        scrollTrigger: { trigger: target, start: "top 78%", end: "bottom 45%", scrub: true },
-      }),
-  });
-}
-
 export function useScrollReveal(page: string) {
   const reduced = useReducedMotion();
 
   useGSAP(
     () => {
-      for (const row of elements(motionSelector("reveal", "unfold"))) {
-        unfoldPhotos(row, reduced);
-      }
-      for (const target of elements(motionSelector("words"))) {
-        scrubWords(target, reduced);
+      for (const row of gsap.utils.toArray<HTMLElement>(motionSelector("reveal", "unfold"))) {
+        if (reduced) fadeIn(row);
+        else unfoldPhotos(row);
       }
     },
     { dependencies: [page, reduced], revertOnUpdate: true }

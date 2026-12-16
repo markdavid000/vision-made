@@ -113,6 +113,23 @@
   display: none;
 }
 
+.hero-from-left,
+.hero-from-right {
+  animation: hero-meet 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1.35s backwards;
+}
+
+.hero-from-left {
+  --from: -112%;
+}
+
+.hero-from-right {
+  --from: 112%;
+}
+
+:root[data-intro="seen"] :is(.hero-from-left, .hero-from-right) {
+  animation-delay: 0.15s;
+}
+
 .load-name {
   font-size: 22.7vw;
   line-height: 0.95;
@@ -136,6 +153,12 @@
   }
 }
 
+@keyframes hero-meet {
+  from {
+    transform: translateX(var(--from));
+  }
+}
+
 @keyframes intro-lift {
   to {
     clip-path: inset(0 0 100% 0);
@@ -146,6 +169,11 @@
 @media (prefers-reduced-motion: reduce) {
   .intro-loader {
     display: none;
+  }
+
+  .hero-from-left,
+  .hero-from-right {
+    animation: none;
   }
 }
 

@@ -1,59 +1,10 @@
 import { describe, expect, it } from "vitest";
-import {
-  blindsPath,
-  type MotionEffect,
-  motionPlan,
-  motionProps,
-  motionSelector,
-  rewindTime,
-  unfoldPose,
-} from "./motion";
-
-const EFFECTS: MotionEffect[] = ["fade", "words"];
-
-const CHEAP_PROPERTIES = new Set([
-  "opacity",
-  "x",
-  "y",
-  "xPercent",
-  "yPercent",
-  "scale",
-  "scaleX",
-  "scaleY",
-  "clipPath",
-]);
-
-describe("motionPlan", () => {
-  it("animates only transform, opacity and clip path", () => {
-    for (const effect of EFFECTS) {
-      const plan = motionPlan(effect, false);
-      expect(plan, effect).not.toBeNull();
-      const properties = [...Object.keys(plan?.from ?? {}), ...Object.keys(plan?.to ?? {})];
-      for (const property of properties) {
-        expect(CHEAP_PROPERTIES.has(property), `${effect}: ${property}`).toBe(true);
-      }
-    }
-  });
-
-  it("turns every effect into a plain fade or keeps it still when motion is reduced", () => {
-    for (const effect of EFFECTS) {
-      const plan = motionPlan(effect, true);
-      if (plan === null) continue;
-      expect(plan, effect).toEqual({ from: { opacity: 0 }, to: { opacity: 1 } });
-    }
-  });
-
-  it("keeps movement that only follows the scroll still when motion is reduced", () => {
-    expect(motionPlan("words", true)).toBeNull();
-  });
-});
+import { blindsPath, motionProps, motionSelector, rewindTime, unfoldPose } from "./motion";
 
 describe("motion attributes", () => {
   it("builds props and selectors that match each other", () => {
     expect(motionProps.reveal("unfold")).toEqual({ "data-motion-reveal": "unfold" });
     expect(motionSelector("reveal", "unfold")).toBe('[data-motion-reveal="unfold"]');
-    expect(motionProps.words).toEqual({ "data-motion-words": "" });
-    expect(motionSelector("words")).toBe("[data-motion-words]");
     expect(motionProps.scene("drop")).toEqual({ "data-motion-scene": "drop" });
     expect(motionSelector("scene", "drop")).toBe('[data-motion-scene="drop"]');
     expect(motionProps.part("strip")).toEqual({ "data-motion-part": "strip" });

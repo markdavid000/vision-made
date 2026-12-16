@@ -34,7 +34,7 @@ describe("IntroLoader", () => {
 describe("Manifesto", () => {
   it("reads as one sentence with decorative photos inside it", () => {
     const { container } = render(<Manifesto />);
-    const sentence = container.querySelector("[data-motion-words]");
+    const sentence = container.querySelector("[data-motion-part='sentence']");
     expect(sentence).toHaveTextContent(/^We cut\s*clothes for people who walk into a room/);
     for (const image of within(sentence as HTMLElement).getAllByRole("presentation")) {
       expect(image).toHaveAttribute("alt", "");

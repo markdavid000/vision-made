@@ -4,7 +4,7 @@ export const landingCopy = {
     title: "Vision Made",
     line: "Suits, tracksuits, caps and more, for people who see it first.",
     photoAlt:
-      "Three men in beanies, zip hoodies and padded jackets, standing together under an open sky",
+      "Four friends in bright printed and textured outfits, leaning in together under a blue sky",
     shop: "Shop now",
   },
   manifesto: {
