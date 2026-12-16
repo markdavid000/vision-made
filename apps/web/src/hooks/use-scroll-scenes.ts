@@ -143,6 +143,7 @@ const STEM = 0.17;
 const THROUGH = 34;
 const CAPITAL = 0.727;
 const ROW = 0.8;
+const OVERSHOOT = 0.02;
 const FILL = 0.72;
 const TALLEST = 1.45;
 const OPENING = 1.2;
@@ -163,6 +164,16 @@ function drop(root: HTMLElement) {
   const inked = () => letter() * (isPhone() ? CAPITAL + ROW : CAPITAL);
   const stretch = () =>
     gsap.utils.clamp(1, TALLEST, (gate.offsetHeight * FILL) / Math.max(inked(), 1));
+  const feet = () => {
+    const lastRow = isPhone() ? ROW : 0;
+    const reach = letter() * (lastRow + CAPITAL / 2 + OVERSHOOT) * stretch();
+    return word.offsetTop + sill() + reach;
+  };
+  const tuck = (_: number, label: HTMLElement) => {
+    const moved = Number(gsap.getProperty(label, "y"));
+    const top = label.getBoundingClientRect().top - frame.getBoundingClientRect().top - moved;
+    return Math.max(feet() - top, 0);
+  };
   gsap.set(gate, { autoAlpha: 1 });
   gsap.set(frame, { overflow: "clip" });
   const timeline = gsap
@@ -190,6 +201,12 @@ function drop(root: HTMLElement) {
       screens(OPENING / 2)
     )
     .set(gate, { autoAlpha: 0 }, screens(OPENING))
+    .fromTo(
+      partsOf(strip, "copy"),
+      { y: tuck },
+      { y: 0, ease: "power1.inOut", duration: screens(OPENING / 2) },
+      0
+    )
     .fromTo(
       strip,
       { x: 0 },

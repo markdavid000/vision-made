@@ -49,10 +49,12 @@ function Scenes() {
         </section>
         <section data-motion-scene="drop">
           <div data-testid="strip-frame" data-motion-part="frame">
-            <ul data-testid="strip" data-motion-part="strip" />
+            <ul data-testid="strip" data-motion-part="strip">
+              <li data-testid="panel-words" data-motion-part="copy" />
+            </ul>
           </div>
           <div data-testid="gate" data-motion-part="gate">
-            <span data-motion-part="word">
+            <span data-motion-part="word" style={{ fontSize: "100px" }}>
               <span data-motion-part="doorway" />
             </span>
           </div>
@@ -113,6 +115,15 @@ describe("useScrollScenes", () => {
     unmount();
   });
 
+  it("rests the category names below the drop letters, still there but out of sight", () => {
+    motion.reduced = false;
+    const { getByTestId, unmount } = render(<Scenes />);
+    const words = getByTestId("panel-words");
+    expect(Number(gsap.getProperty(words, "y"))).toBeGreaterThan(36);
+    expect(words.style.opacity).toBe("");
+    unmount();
+  });
+
   it("holds the lookbook name and photos back until the section arrives", () => {
     motion.reduced = false;
     const { getByTestId, unmount } = render(<Scenes />);
@@ -161,6 +172,7 @@ describe("useScrollScenes", () => {
       "photo",
       "strip",
       "strip-frame",
+      "panel-words",
       "gate",
       "stamp",
       "track-left",

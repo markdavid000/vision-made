@@ -63,11 +63,11 @@ export function DropStrip() {
     <section
       aria-labelledby="drop-heading"
       {...motionProps.scene("drop")}
-      className="section-ink relative isolate h-(--stage) overflow-clip bg-background text-foreground [--panel:calc(var(--stage)*0.76)] [--stage:max(34rem,calc(100svh-var(--header-height)))]"
+      className="section-ink relative isolate h-(--stage) overflow-clip bg-background text-foreground [--panel:calc(var(--stage)-4.5rem)] [--stage:max(34rem,calc(100svh-var(--header-height)))] md:[--panel:calc(var(--stage)-4.25rem)]"
     >
       <div className="h-full overflow-x-auto" {...motionProps.part("frame")}>
         <div
-          className="flex h-full w-max items-center gap-3 px-3 md:gap-4 md:px-4"
+          className="flex h-full w-max items-start gap-3 px-3 pt-3 md:gap-4 md:px-4 md:pt-4"
           {...motionProps.part("strip")}
         >
           <ul className="flex gap-3 md:gap-4">
@@ -85,6 +85,7 @@ export function DropStrip() {
                     />
                     <span
                       className={`absolute bottom-3 left-3 text-[12vw] leading-[0.8] font-extrabold tracking-tighter uppercase md:bottom-6 md:left-6 md:text-[10vw] ${panel.ink}`}
+                      {...motionProps.part("copy")}
                     >
                       {sharedCopy.categories[panel.slug]}
                     </span>
