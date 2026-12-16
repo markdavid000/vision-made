@@ -3,8 +3,24 @@ export const landingCopy = {
   hero: {
     title: "Vision Made",
     line: "Suits, tracksuits, caps and more, for people who see it first.",
-    photoAlt:
-      "Four friends in bright printed and textured outfits, leaning in together under a blue sky",
+    photos: {
+      label: "Photos",
+      pause: "Pause the photos",
+      play: "Play the photos",
+      show: {
+        friends: "Show photo 1 of 3",
+        outdoor: "Show photo 2 of 3",
+        laughing: "Show photo 3 of 3",
+      },
+      alts: {
+        friends:
+          "Four friends in bright printed and textured outfits, leaning in together under a blue sky",
+        outdoor:
+          "Three men in beanies, zip hoodies and padded jackets, standing together under an open sky",
+        laughing:
+          "A man in a plaid jacket and two women in warm knitted jumpers, laughing together in evening sun",
+      },
+    },
     shop: "Shop now",
   },
   manifesto: {

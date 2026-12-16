@@ -150,7 +150,7 @@ export function Lookbook({ pieces }: LookbookProps) {
           </span>
         </p>
         <p
-          className="mx-auto mt-10 max-w-[19rem] text-center text-lg leading-tight font-medium tracking-tight md:mt-14 md:text-xl"
+          className="mx-auto mt-10 text-center text-[min(3.9vw,1.125rem)] leading-tight font-medium tracking-tight whitespace-nowrap md:mt-14 md:text-xl"
           {...motionProps.part("copy")}
         >
           {lookbook.intro}

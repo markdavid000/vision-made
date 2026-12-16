@@ -8,28 +8,39 @@ const FILL_STEP = 0.15;
 const REST = 0.2;
 const FAINT = 0.14;
 
-const STEM_NUDGE = 0.027;
-const STEM_WIDTH = 0.15;
+const STEM_CENTRE = 0.117;
+const STEM_WIDTH = 0.142;
 const STEM_HEIGHT = 0.5;
 const STEM_DROP = 0.09;
 
 export function openName(root: HTMLElement) {
   const [frame] = partsOf(root, "frame");
   const [name] = partsOf(root, "name");
-  const [word] = partsOf(root, "word");
-  const [doorway] = partsOf(root, "doorway");
+  const doorways = partsOf(root, "doorway");
   const [room] = partsOf(root, "room");
   const [sentence] = partsOf(root, "sentence");
-  if (!frame || !name || !word || !doorway || !room || !sentence) return () => undefined;
+  if (!frame || !name || doorways.length === 0 || !room || !sentence) return () => undefined;
   root.setAttribute("data-open", "");
 
   const screens = (count: number) => count * window.innerHeight;
   const letter = () => parseFloat(getComputedStyle(name).fontSize);
-  const stem = () => ({
-    x: word.offsetLeft + doorway.offsetLeft + doorway.offsetWidth / 2 + letter() * STEM_NUDGE,
-    y: word.offsetTop + doorway.offsetTop + doorway.offsetHeight / 2 + letter() * STEM_DROP,
-  });
   const middle = () => ({ x: frame.clientWidth / 2, y: frame.clientHeight / 2 });
+  const stemOf = (doorway: HTMLElement) => {
+    const word = doorway.parentElement;
+    return {
+      x: (word?.offsetLeft ?? 0) + doorway.offsetLeft + letter() * STEM_CENTRE,
+      y:
+        (word?.offsetTop ?? 0) +
+        doorway.offsetTop +
+        doorway.offsetHeight / 2 +
+        letter() * STEM_DROP,
+    };
+  };
+  const fromMiddle = (point: { x: number }) => Math.abs(point.x + name.offsetLeft - middle().x);
+  const stem = () =>
+    doorways
+      .map(stemOf)
+      .reduce((nearest, each) => (fromMiddle(each) < fromMiddle(nearest) ? each : nearest));
   const shift = () => ({
     x: middle().x - name.offsetLeft - stem().x,
     y: middle().y - name.offsetTop - stem().y,

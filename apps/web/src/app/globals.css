@@ -130,6 +130,22 @@
   animation-delay: 0.15s;
 }
 
+.hero-photo-enter {
+  animation: hero-photo-enter 1.3s var(--ease-in-out-quart) both;
+}
+
+.hero-photo-enter > img {
+  animation: hero-photo-settle 1.3s var(--ease-in-out-quart) both;
+}
+
+.hero-photo-leave > img {
+  animation: hero-photo-leave 1.3s var(--ease-in-out-quart) both;
+}
+
+.hero-photo-progress {
+  animation: hero-photo-progress 6.5s linear both;
+}
+
 .load-name {
   font-size: 22.7vw;
   line-height: 0.95;
@@ -156,6 +172,33 @@
 @keyframes hero-meet {
   from {
     transform: translateX(var(--from));
+  }
+}
+
+@keyframes hero-photo-enter {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hero-photo-settle {
+  from {
+    transform: translateX(14%);
+  }
+}
+
+@keyframes hero-photo-leave {
+  to {
+    transform: translateX(-14%);
+  }
+}
+
+@keyframes hero-photo-progress {
+  from {
+    transform: scaleX(0);
   }
 }
 
