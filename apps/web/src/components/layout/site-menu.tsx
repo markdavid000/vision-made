@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import type { CSSProperties } from "react";
 import { sharedCopy } from "@/components/shared/copy";
 import { categorySlugs, routes } from "@/config/routes";
-import { siteConfig } from "@/config/site";
 import { useOverlay } from "@/hooks/use-overlay";
+import { HomeLogo } from "./home-logo";
 
 const ROWS = [
   { href: routes.shop, name: sharedCopy.everything },
@@ -63,14 +63,7 @@ export function SiteMenu() {
             <span aria-hidden="true" className="menu-lines" />
             <span className="hidden md:inline">{sharedCopy.menu.shut}</span>
           </button>
-          <Link
-            href={routes.home}
-            aria-label={sharedCopy.home}
-            onNavigate={close}
-            className="absolute left-1/2 -translate-x-1/2 py-3 text-xl leading-none font-bold tracking-tighter whitespace-nowrap uppercase md:text-3xl"
-          >
-            {siteConfig.name}
-          </Link>
+          <HomeLogo onNavigate={close} />
         </div>
         <ul className="menu-rows">
           {ROWS.map(({ href, name }, index) => (

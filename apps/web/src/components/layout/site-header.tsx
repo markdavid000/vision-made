@@ -1,13 +1,11 @@
-import Link from "next/link";
 import { sharedCopy } from "@/components/shared/copy";
-import { LogoMark } from "@/components/shared/logo-mark";
 import { RollText } from "@/components/shared/roll-text";
 import { brand } from "@/config/brand";
-import { routes } from "@/config/routes";
 import { BagButton, BagSheet } from "@/features/cart";
 import { type SearchEntry, SearchSheet } from "@/features/catalog";
 import type { PriceBag } from "@/lib/bag";
 import { whatsappChatLink } from "@/lib/contact-links";
+import { HomeLogo } from "./home-logo";
 import { SiteMenu } from "./site-menu";
 
 interface SiteHeaderProps {
@@ -20,13 +18,7 @@ export function SiteHeader({ pieces, priceBag }: SiteHeaderProps) {
     <header className="site-header sticky top-0 z-40 bg-background">
       <div className="relative flex h-(--header-height) items-center px-4 md:gap-8 md:px-8">
         <SiteMenu />
-        <Link
-          href={routes.home}
-          aria-label={sharedCopy.home}
-          className="absolute left-1/2 -translate-x-1/2 p-1.5 transition-colors hover:text-accent"
-        >
-          <LogoMark className="h-10.5 w-auto md:h-13" />
-        </Link>
+        <HomeLogo />
         <div className="ml-auto md:ml-0">
           <SearchSheet entries={pieces} />
         </div>
