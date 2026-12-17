@@ -64,6 +64,13 @@ describe("SiteMenu", () => {
     ]);
   });
 
+  it("shows the logo, not the written name, above the links", async () => {
+    render(<SiteMenu />);
+    const home = within(await openMenu()).getByRole("link", { name: sharedCopy.home });
+    expect(home.querySelector("svg")).toBeInTheDocument();
+    expect(home).toHaveTextContent(/^$/);
+  });
+
   it("marks the category being viewed, on its pieces too", async () => {
     location.page = "/shop/suits/black-suit";
     render(<SiteMenu />);
