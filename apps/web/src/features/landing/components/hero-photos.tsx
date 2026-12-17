@@ -9,7 +9,7 @@ const PHOTOS = [
   {
     id: "friends",
     src: "/editorial/hero-friends.jpg",
-    focus: "object-[46%_50%] md:object-[50%_22%]",
+    focus: "object-[48%_50%] md:object-[50%_30%]",
   },
   {
     id: "outdoor",
