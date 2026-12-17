@@ -46,13 +46,14 @@ Editorial studio photographs kept for the landing page's scroll sections, not fo
 
 ### Hero
 
-Real photographs from [Pexels](https://www.pexels.com), downloaded on 2026-12-15 and 2026-12-16 under the [Pexels License](https://www.pexels.com/license/), which allows free commercial use without permission. Checked for other brands' logos and text. Saved in four widths, up to 3500 pixels.
+The first slide, `editorial/hero-friends.jpg`, is not a photograph of real people. The owner made it with Google Gemini on 2026-12-17, using the earlier slide, https://www.pexels.com/photo/13634354/, as the guide for the pose and light. The logos on the clothes were then replaced with the store's own artwork.
 
-| File                          | Shows                                           | Source                                 |
-| ----------------------------- | ----------------------------------------------- | -------------------------------------- |
-| `editorial/hero-friends.jpg`  | Two men and two women in bright printed outfits | https://www.pexels.com/photo/13634354/ |
-| `editorial/hero-outdoor.jpg`  | Three men in beanies, hoodies, padded jackets   | https://www.pexels.com/photo/7026766/  |
-| `editorial/hero-laughing.jpg` | A man and two women laughing in evening sun     | https://www.pexels.com/photo/7148409/  |
+The others are real photographs from [Pexels](https://www.pexels.com), downloaded on 2026-12-15 and 2026-12-16 under the [Pexels License](https://www.pexels.com/license/), which allows free commercial use without permission. Checked for other brands' logos and text. Saved in four widths, up to 3500 pixels.
+
+| File                          | Shows                                         | Source                                |
+| ----------------------------- | --------------------------------------------- | ------------------------------------- |
+| `editorial/hero-outdoor.jpg`  | Three men in beanies, hoodies, padded jackets | https://www.pexels.com/photo/7026766/ |
+| `editorial/hero-laughing.jpg` | A man and two women laughing in evening sun   | https://www.pexels.com/photo/7148409/ |
 
 ### Free stock photography
 

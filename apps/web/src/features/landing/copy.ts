@@ -14,7 +14,7 @@ export const landingCopy = {
       },
       alts: {
         friends:
-          "Four friends in bright printed and textured outfits, leaning in together under a blue sky",
+          "Four friends in bright hoodies, T-shirts and a beanie with the Vision Made logo, leaning in together under a blue sky",
         outdoor:
           "Three men in beanies, zip hoodies and padded jackets, standing together under an open sky",
         laughing:
